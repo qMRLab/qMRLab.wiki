@@ -1,7 +1,7 @@
 # Interface
 When you first launch qMTLab, you will be presented with a blank interface. The interface consists of three columns, or panels. On the left, you have the Menu panel, in the center you have the Main panel, and on the right, in a separate floating window, you have the Options panel.
 
-
+[[images/Fig1.png]]
 Figure – The qMTLab graphical user interface. Left column: Menu panel; Center column: Main panel; Right window: Options panel.
 
 
