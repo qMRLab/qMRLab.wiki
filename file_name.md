@@ -1,6 +1,6 @@
-The convention for folder and file names is [Camel Case](https://en.wikipedia.org/wiki/Camel_case). Examples:
-- UnderDevelopment
-- FieldMaps
+Convention is: 
+- class names start with an upper camel-case (e.g. InversionRecovery)
+- methods/functions with lower camel-case (e.g. getValue).
 
 If, for clarity, you would like to separate fields, use underscore. Examples:
 - T1_Mapping
