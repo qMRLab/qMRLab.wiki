@@ -10,7 +10,6 @@ The simulation part allows end users to easily simulate qMR data and evaluate ho
 
 * [GIT rules](https://github.com/neuropoly/qmrlab/wiki/git_rules)
 * [Testing](https://github.com/neuropoly/qmrlab/wiki/testing)
-* [Versioning](https://github.com/neuropoly/qmrlab/wiki/versioning)
 
 ### Programming rules
 
