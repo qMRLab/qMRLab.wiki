@@ -15,6 +15,7 @@ The simulation part allows end users to easily simulate qMR data and evaluate ho
 
 * [[Contribution Guidelines|Contribution Guidelines]]
 * [Documentation](https://github.com/neuropoly/qmrlab/wiki/documentation)
+* [Travis](https://github.com/neuropoly/qmrlab/wiki/travis)
 * [modules, usage, errors](https://github.com/neuropoly/qmrlab/wiki/general_coding_rules)
 * [folder/file names](https://github.com/neuropoly/qmrlab/wiki/file_name)
 * [variable names & classes](https://github.com/neuropoly/qmrlab/wiki/variables)
