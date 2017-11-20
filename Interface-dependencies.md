@@ -5,3 +5,5 @@ if prefix "Model.Sim_*" and exist file "Sim_*_GUI.m" --> it creates a button in 
   * Calls `GenerateButtonsWithPanels` --> create buttons
   * read buttons using `button_handle2opts.m`
   * Call Model method `Model.UpdateFields` 
+* if `Model.VoxelWise=1`: FitData will provide 1D data (1 voxel) to `Model.fit``
+  otherwise, it will provide 4D data.
