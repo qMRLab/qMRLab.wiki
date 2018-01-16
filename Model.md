@@ -3,7 +3,11 @@ An Model example can be found in `qMRLab/Models/UnderDevelopment/CustomExample.m
 
 # Retrocompatibility
 When loading a model, the method `loadobj` (in AbstractClass) is used.  
+
 Retrocompatibility is tested with the test `qMRLab/Test/MoxUnitCompatible/loadModel_Test.m`  
+This test loads models (.qmrlab.mat files) saved under `qMRLab/Test/MoxUnitCompatible/static_savedModelsforRetrocompatibility`
+If no file exist, it creates a new file for this model. DON'T FORGET TO PUSH THIS FILE SO THAT TRAVIS CAN START TESTING RETROCOMPATIBILITY.
+
 If it fails, create a patch to solve the issue. To do that, add a method `qMRpatch` in the Model. example:  
 ````
     methods(Access = protected)
