@@ -2,9 +2,9 @@
 An Model example can be found in `qMRLab/Models/UnderDevelopment/CustomExample.m`
 
 # Retrocompatibility
-When loading a model, the method `loadobj` (in AbstractClass) is used.
-Retrocompatibility is tested with the test `qMRLab/Test/MoxUnitCompatible/loadModel_Test.m`
-If it fails, create a patch to solve the issue. To do that, add a method `qMRpatch` in the Model. example:
+When loading a model, the method `loadobj` (in AbstractClass) is used.  
+Retrocompatibility is tested with the test `qMRLab/Test/MoxUnitCompatible/loadModel_Test.m`  
+If it fails, create a patch to solve the issue. To do that, add a method `qMRpatch` in the Model. example:  
 ````
     methods(Access = protected)
         function obj = qMRpatch(obj,loadedStruct, version)
