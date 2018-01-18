@@ -21,7 +21,7 @@ To update the web documentation:
  * go to: http://readthedocs.org/projects/qmrlab/builds/ and press "build"
    * readthedocs will run `conf.py`
 
-To visualize what the doc would look like on the web:
+To visualize what the doc would look like on the web (i.e. without building through ReadTheDocs):
  * you need to install sphinx and sphinx_rtd_theme
  * open terminal 
  * go to the docs/ and run `make`
