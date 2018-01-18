@@ -13,7 +13,7 @@
 # Specific:
 ## **i) Management of large(r) files**
 You may want to work with large files (e.g. demo data) during the development of new features. 
-> **_Please be careful not to push those files into the repository, as we prefer GitHub repo to host source codes primarily_.** To this end, we have hosted demo files on OSF (Open Science Framework) and defined methods in such a way that data will be downloaded and curated in a temporary folder. Indeed, this is time consuming to redo for testing each change you've made on the scripts.  
+> **_Please be careful not to push those files into the repository, as we prefer GitHub repo to host source codes primarily_.** <br><br>To this end, we have hosted demo files on OSF (Open Science Framework) and defined methods in such a way that data will be downloaded and curated in a temporary folder. Indeed, this is time consuming to redo for testing each change you've made on the scripts.  
 
 ### Solution for developers: 
 Please store your temporary demo files under **/tmp folder**. Git will pass the changes off for this directory when you push (please see .gitignore for further details). 
