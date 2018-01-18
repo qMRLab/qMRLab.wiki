@@ -14,3 +14,8 @@ Start with a lower case character, then follow CamelCase (e.g. getValue, downloa
 > This rule holds true for class, function/method and variable naming.
 **False:** myelin imaging
 **Correct:** myelin_imaging 
+
+## Variable names:
+
+
+## Specific:
