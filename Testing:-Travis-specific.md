@@ -1,9 +1,10 @@
-# Intro
-Travis is a continuous integration service. Each push, on any branch, trigger a test:
-Travis servers will clone the branch, install octave, and start the test scripts. If Failure --> it sends an email to the developer.
+# What is Travis? 
+Travis is a continuous integration service. Each push, on any branch, triggers a test:
+> Travis servers will clone the branch, install octave, and start the test scripts. <br> If Failure --> it sends an email to the developer.
+<br><br>
 Travis configuration can be found here: [.travis.ylm](https://github.com/neuropoly/qMRLab/blob/master/.travis.yml)
 
-# additional info
+## Additional information
 * In .travis.ylm, important lines are:
 ```
 script:
