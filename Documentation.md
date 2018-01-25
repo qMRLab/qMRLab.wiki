@@ -14,7 +14,7 @@ Generate the html file for each model:
    * publish the batch example
    * convert to .rst
    * `make` the documentation
-   * the result will be generated in `docs/build/*.html`, which you can check
+   * the result will be generated in `docs/build/*.html`, which you can check with your web browswer
  * commit/push the `docs/source/*.rst` and `docs/source/_static/*.png`
 
 To update the web documentation: 
