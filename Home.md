@@ -18,6 +18,6 @@ The simulation part allows end users to easily simulate qMR data and evaluate ho
 * [Generating documentation](https://github.com/neuropoly/qMRLab/wiki/Documentation)
 * [Continuous Integration: Travis](https://github.com/neuropoly/qMRLab/wiki/Testing:-Travis-specific)
 * [MOxUnit Testing](https://github.com/neuropoly/qMRLab/wiki/Testing:-General)
-* [modules, usage, errors](https://github.com/neuropoly/qmrlab/wiki/general_coding_rules)
+
 
 
