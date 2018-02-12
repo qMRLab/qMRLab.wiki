@@ -11,12 +11,13 @@ The simulation part allows end users to easily simulate qMR data and evaluate ho
 ### Rules/Guidelines for the developer
 
 * [[Contribution Guidelines|Contribution Guidelines]]
-* [GIT rules](https://github.com/neuropoly/qmrlab/wiki/git_rules)
-* [Testing](https://github.com/neuropoly/qmrlab/wiki/testing)
-* [Documentation](https://github.com/neuropoly/qmrlab/wiki/documentation)
-* [Travis](https://github.com/neuropoly/qmrlab/wiki/travis)
-* [modules, usage, errors](https://github.com/neuropoly/qmrlab/wiki/general_coding_rules)
-* [folder/file names](https://github.com/neuropoly/qmrlab/wiki/file_name)
-* [variable names & classes](https://github.com/neuropoly/qmrlab/wiki/variables)
+* [GIT rules (internal)](https://github.com/neuropoly/qMRLab/wiki/Rules:-GitHub-Practices)
+* [Excellent git & coding practices (general)](http://scikit-learn.org/stable/developers/index.html#git-repo)
+* [Naming conventions](https://github.com/neuropoly/qMRLab/wiki/Rules:-Naming-Conventions)
 * [Commenting code](https://github.com/neuropoly/spinalcordtoolbox/wiki/commenting)
-* [Excellent coding rules and general git procedure](http://scikit-learn.org/stable/developers/index.html#git-repo)
+* [Generating documentation](https://github.com/neuropoly/qMRLab/wiki/Documentation)
+* [Continuous Integration: Travis](https://github.com/neuropoly/qMRLab/wiki/Testing:-Travis-specific)
+* [MOxUnit Testing](https://github.com/neuropoly/qMRLab/wiki/Testing:-General)
+* [modules, usage, errors](https://github.com/neuropoly/qmrlab/wiki/general_coding_rules)
+
+
