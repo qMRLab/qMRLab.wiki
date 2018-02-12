@@ -1,23 +1,51 @@
-Welcome to the qMRLab wiki!
+### Welcome to the developers page for qMRLab
+Thank you for considering to contribute to the standardization of quantiative Magnetic Resonance Imaging! 
 
-This wiki is for people who want to contribute to qMRLab.
+***
+### A brief look at the qMRLab 
 
-qMRlab is a powerful, open source, scalable, easy to use and intuitive tool for qMR data simulation, fitting and analysis. The program consists of two parts: 
-- a qMR data simulator, and 
-- a qMR data fitting and visualization interface.
+> qMRlab is a powerful, open source, scalable, easy to use and intuitive tool for qMR data simulation, fitting and analysis. The program consists of major components: 
+> - qMR data simulators
+> - qMR data fitting & visualization interfaces.
 
-The simulation part allows end users to easily simulate qMR data and evaluate how well these models perform under known parameters input, determine the most appropriate acquisition protocol and evaluate how fitting constraints impact the results. The data fitting part provides a simple interface to import real-world qMR data, fit them using the selected fitting procedure, and visualize the resulting parameters maps. More advanced users could also use to command line tools used in the background by the GUI to include data fitting in their analysis script.
+**Data simulators** allow end users to easily simulate qMR data for assessing how well qMR models perform under known parameters input. This opens up the way for defining appropriate acquisition protocols and evaluating the impact of fitting constraints on the results. 
 
-### Rules/Guidelines for the developer
+We opted to design an intuitive **graphical user interface (GUI)** to import real-world qMR data, fit them using the selected fitting procedure, and visualize the resulting parameters maps. Moreover, qMRLab comes along with a useful **command line interface (CLI)** for users who would like to look under the hood and use its sub-components in their analysis pipeline.   
 
-* [[Contribution Guidelines|Contribution Guidelines]]
-* [GIT rules (internal)](https://github.com/neuropoly/qMRLab/wiki/Rules:-GitHub-Practices)
-* [Excellent git & coding practices (general)](http://scikit-learn.org/stable/developers/index.html#git-repo)
-* [Naming conventions](https://github.com/neuropoly/qMRLab/wiki/Rules:-Naming-Conventions)
-* [Commenting code](https://github.com/neuropoly/spinalcordtoolbox/wiki/commenting)
+
+
+### Rules for the developer
+
+***
+> We have a set of easy to follow rules for sustaining a systematic development environment. You are kindly asked to take a look at them:
+
+* [GIT Rules](https://github.com/neuropoly/qMRLab/wiki/Rules:-GitHub-Practices)
+* [Reporting Issues]()
+* [Naming conventions: Classes, Functions & Variables](https://github.com/neuropoly/qMRLab/wiki/Rules:-Naming-Conventions)
+
+
+### Contribution guidelines for the developer
+
+***
+
 * [Generating documentation](https://github.com/neuropoly/qMRLab/wiki/Documentation)
-* [Continuous Integration: Travis](https://github.com/neuropoly/qMRLab/wiki/Testing:-Travis-specific)
+
+### Continuous Integration
+
+***
+
+> After each change made in the code, qMRLab evokes a testing procedure to ensure that independently developed software pieces still can work together: 
+
+* [Travis](https://github.com/neuropoly/qMRLab/wiki/Testing:-Travis-specific)
 * [MOxUnit Testing](https://github.com/neuropoly/qMRLab/wiki/Testing:-General)
 
 
 
+### Useful links
+
+***
+
+> Some reading material that we believe can be useful from a developer perspective:  
+
+* [Excellent git & coding practices (further reading)](http://scikit-learn.org/stable/developers/index.html#git-repo)
+* [Commenting code](https://github.com/neuropoly/spinalcordtoolbox/wiki/commenting)
