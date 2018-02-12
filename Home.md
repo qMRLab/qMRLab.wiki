@@ -12,7 +12,7 @@ Thank you for considering to contribute to the standardization of quantiative Ma
 
 We opted to design an intuitive **graphical user interface (GUI)** to import real-world qMR data, fit them using the selected fitting procedure, and visualize the resulting parameters maps. Moreover, qMRLab comes along with a useful **command line interface (CLI)** for users who would like to look under the hood and use its sub-components in their analysis pipeline.   
 
-
+> qMRLab's motto is _Quantitative MRI, under one umbrella._ The following sections will provide useful documentation for you to help make this umbrella withstand strong irreproducibility winds.  
 
 ### Rules for the developer
 
