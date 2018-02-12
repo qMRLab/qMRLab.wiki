@@ -32,8 +32,10 @@ We opted to design an intuitive **graphical user interface (GUI)** to import rea
 ### Contribution guidelines for the developer
 
 ***
+> Before getting your hands dirty with qMRLab as a developer, please download qMRLab to your local machine as described in [here](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Install-qMRLab-as-a-Dev).
 
-* [Generating documentation](https://github.com/neuropoly/qMRLab/wiki/Documentation)
+* [Generating documentation](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Documentation)
+* [Adding on a New Model](https://github.com/neuropoly/qMRLab/wiki/Documentation)
 
 ### Continuous Integration
 
