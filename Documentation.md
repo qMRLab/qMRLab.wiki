@@ -34,3 +34,13 @@ To visualize what the doc would look like on the web (i.e. without building thro
 - loop across all models
   - look for html
   - add batch example to methods.rst table of contents tree
+
+## Dependencies
+To generate documentation, you need following tools installed on your local machine: 
+
+* [python](https://www.python.org/)
+* [sphinx](http://www.sphinx-doc.org/en/master/) and [sphinx_rtd_theme](https://github.com/rtfd/sphinx_rtd_theme)
+* [make](https://www.gnu.org/software/make/)
+
+
+
