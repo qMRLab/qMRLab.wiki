@@ -20,8 +20,13 @@ We opted to design an intuitive **graphical user interface (GUI)** to import rea
 > We have a set of easy to follow rules for sustaining a systematic development environment. You are kindly asked to take a look at them:
 
 * [GIT Rules](https://github.com/neuropoly/qMRLab/wiki/Rules:-GitHub-Practices)
+* [Updating a Branch after Squash & Merge](https://github.com/neuropoly/qMRLab/wiki/Rules:-Updating-a-branch-after-a-Squash-&-Merge)
 * [Reporting Issues]()
+
 * [Naming conventions: Classes, Functions & Variables](https://github.com/neuropoly/qMRLab/wiki/Rules:-Naming-Conventions)
+* [Input Data Format](https://github.com/neuropoly/qMRLab/wiki/Rules:-Data-Format)
+* [Model Specific](https://github.com/neuropoly/qMRLab/wiki/Rules:-Model-Specific)
+* [GUI Rules](https://github.com/neuropoly/qMRLab/wiki/Rules:-GUI)
 
 
 ### Contribution guidelines for the developer
