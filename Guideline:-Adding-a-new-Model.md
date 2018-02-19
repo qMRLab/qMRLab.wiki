@@ -154,7 +154,7 @@ More fields can be added to this struct definition according to your needs.
 
 From this definition above, it can be understood that T2Data is the name of the primary quantitative data which is also the first entry of MRIinputs. This data has an additional dimension (on top of its volumetric dimensions) and length of that dimension is in agreement with that of the ‘Mat’ vector. The values hold in mat vector are TE(ms). This protocol has additional fields of ‘DropFirstEcho’ and ‘OffsetTerm’ that are initialized by logical 1 by default. 
 
-#### >> Property 5: Fitting Parameters << -----------------------------------------------------------------
+#### >> Property 5: Fitting Parameters << ----------------------------------------------------
 
 If applicable, define starting point, lower and upper bounds for optimization algorithms as follows: 
 
