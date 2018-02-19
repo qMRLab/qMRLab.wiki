@@ -15,6 +15,34 @@ Start with a lower case character, then follow CamelCase (e.g. getValue, downloa
 **False:** myelin imaging<br>
 **Correct:** myelin_imaging 
 
+## Sample Data names:
+
+qMRLab makes use of automatically generated batch scripts for several purposes. These scripts are designed to fetch data from our online storage on OSF, based on the names described in MRIinputs property of the data e.g.:
+
+`MRIinputs = {'VFAData','B1map','Mask'};`
+
+When the property is assigned as given above, batch generation will download the data and look for the presence of files described by these names and two formats (*.nii and *.mat). In this regard, file names should respect one of the following options:
+
+i) All files are in *.mat format
+
+* VFAData.mat
+* B1map.mat
+* Mask.mat
+
+ii) All files are in *.nii format
+
+* VFAData.nii
+* B1map.nii
+* Mask.nii
+
+iii) Heterogeneous file formats
+
+* VFAData.mat
+* B1map.mat
+* Mask.nii
+
+If (iii) is the case, please ensure that when loaded by `load_nii_data` function, loaded image maps on *.mat images as intended.
+
 ## Variable names:
 
 
