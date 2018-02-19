@@ -167,3 +167,27 @@ If applicable, define starting point, lower and upper bounds for optimization al
 Define a binary vector to include certain entries of st, lb and ub.
 
 `fx           = [fx1 fx2 fxN]; % fix parameters`
+
+#### >> Property 6: Selection Buttons & Options << ----------------------------------------------------
+
+> You may want to add more than one fitting method in the same model or additional modifiable options in a certain fitting method. If this is the case, define your field names and their content as consequent pairs in buttons property.
+
+`buttons = {'selection_name',{'selectionOption1', 'selectionOption#' }}`
+
+In selection GUI, a droplist will appear with the selection_name label and selectionOption1 ... selectionOption# entries.
+
+After defining this property, just simply add following command to the next line:
+
+`options = struct(); % This structure will be filled by the buttons. `
+
+> #### Example:
+```
+buttons = {'method',{'Magnitude','Complex'}}; 
+options = struct(); 
+```
+If there is no need for adding options, please copy paste the following. Construction functions and GUI interactions will require existence of these properties even if they are empty.
+
+```
+buttons = {}; 
+options = struct(); 
+```
