@@ -1,0 +1,163 @@
+# Do not forget to register your model! 
+
+### Please Fill out the Model Registration Form
+
+> Before getting started with coding, we would like to ask you filling out [the model registration form](https://docs.google.com/document/d/1EvLQRayH8NIK-nOSU1rl0Z0aKaRZS6TjRQM1st7HqEk/edit?usp=sharing) to have a brief description of the method and the information about sample data recorded. This form will be included in the documentation.
+
+***
+
+# Start Adding a new Model to qMRLab
+
+**Important:** First, please see [Rules: Naming conventions](https://github.com/neuropoly/qMRLab/wiki/Rules:-Naming-Conventions) for naming classes, functions, methods and variables. 
+
+> After ironing out kinks about naming and placement of the new model class definition (please update registration form if any changes have been made), you are set to start scripting. 
+
+## Class Definition
+
+> If you are not familiar with classes and objects on Matlab/Octave, [this quick read](https://www.mathworks.com/help/matlab/matlab_oop/classes-in-the-matlab-language.html) can be fairly helpful. 
+
+### 1) Inherit from the superclass
+
+> An abstract class has been defined to ensure that common attributes such as qMRLab version and the name of the respective model, and common functions such as save/load object and controller functions are consistently present in all models. Therefore, all class definitions begin with: 
+
+`classdef new_model_name < AbstractModel`
+
+### 2) Help Commands
+
+> Keeping first block of comments of class definition scripts concise and organized is really important to help qMRLab’s documentation pipeline generate useful documentation. Please copy paste this template to the second line of your script and do not forget to modify it after having all information in hand: 
+```
+% new_model_name: One-line explanation of model. <br>
+%<br>
+% Assumptions: <br>
+%	(1)   …. <br>
+%	(#)   …. <br>
+% <br>
+% Inputs: <br>
+%	inputName1		…. <br>
+%	inputName#		…. <br>
+%<br>
+% Outputs: <br>
+%	outputName1		…. <br>
+%	outputName#		…. <br>
+% <br>
+% Protocol: <br>
+%	protField1		…. <br>
+%	protField#		…. <br>
+%<br>
+% Options: <br>
+%	OptionField1 <br>
+%		‘op1’		…. <br>
+%		‘op#’		…. <br>
+%	OptionField# <br>
+%		‘op1’		…. <br>
+%		‘op#’’		…. <br>
+%<br>
+% Author: Your_name Your_Surname (Year) <br>
+% <br>
+% References: <br>
+% Please cite the following if you use this module: <br>
+% reference_to_the_paper  <br>
+```
+
+### 3) Link to the sample data
+
+**Important:** Please visit Rules: Naming Conventions/Sample Data first. Following these simple rules for naming of the sample data warrants functionality for automatic generation of the batch examples, documentation and continuous integration. 
+
+> One sample data for each module is hosted on OSF/qMRLab. Please share your sample data with agahkarakuzu@gmail.com, then insert the following as a placeholder. After your data is added to the OSF, you will receive a download link from qMRLab team in the shortest possible notice. 
+
+```
+properties (Hidden=true)
+    onlineData_url = ' ';
+end
+```
+
+### 4) Setting Properties
+
+> This section will walk you through the necessary steps for bringing an essential functionality to your new model as a qMRLab component. 
+
+#### >> Property 1: MRIinputs << -----------------------------------------------------------------------
+
+> MRIinputs is a 1xN cell array for N input files.
+
+`MRIinputs = {'inputData_1', 'inputData_2', ‘inputData_N’};`
+
+**Note:** inputData_1 should contain the primary data for qMR fitting, e.g.:
+
+> #### Example:
+`MRIinputs = {'VFAData','B1map','Mask'};`
+ 
+ 
+#### >> Property 2: xnames << ---------------------------------------------------------------------------
+
+> xnames is a 1XN cell array for N output fields.
+
+`xnames = {'outputField_1', 'outputField2', 'outputField2'};`
+
+**Note:** outputField_1 should contain the name of the primary output for qMR fitting, e.g. for T1 mapping: 
+
+> #### Example:
+`xnames = {‘T1’, ‘M0’} ; ` 
+
+#### >> Property 3: voxelwise << -------------------------------------------------------------------------
+
+`This property determines whether the present model undertakes a woxel-wise fitting or not. `
+
+If it takes (e.g., inversion_recovery, mese_T2, qmt_bssfp etc.) :
+
+`voxelwise = 1;`
+
+if not (e.g. mt_sat or noise_level) :
+
+`voxelwise = 0;`
+
+#### >> Property 4: Prot << ---------------------------------------------------------------------------------------------
+
+> Prot (stands for protocol) is a struct of structs that contains necessary information for data fitting function. Default parameters assigned in this struct must be in agreement with the sample data (i.e. inputData1 in MRIinputs). 
+
+##### i) Parent field
+
+First argument in the following command gives the name of the parent field which is going to contain other structs. This parent field name must be identical with the name defined by inputData_1 (please see MRIinputs).
+
+`Prot = struct(‘**inputData_1**’, struct(...))`
+
+##### ii) Format field
+
+This field describes the names of N protocol inputs. 
+
+`Prot = struct(‘inputData_1’, struct(**‘Format’,{{'_formatName1_'  'formatName2' ‘formatNameN’}**, ...))`
+
+**Note:** You can add units in a format name in parentheses such as TE(ms). Please ensure that you have no white spaces in formatNames. Otherwise, batch generation script will fail to initialize variables. For example:
+
+Inappropriate formatName: ~~‘Echo Times’ or ‘TE (ms)’~~ <br>
+Appropriate formatName: ‘EchoTimes’ or ‘TE(ms)’
+
+##### iii) Mat field 
+
+This field describes the vector that contains required data named by _formatName1_.
+
+`Prot = struct(‘_inputData_1_’, struct(‘Format’,{{...}}, **‘Mat’, [ val1 val2 val3 valN ]** , ....)`
+
+##### iv) Additional fields 
+
+More fields can be added to this struct definition according to your needs. 
+
+`Prot = struct(‘_inputData_1_’, struct(‘Format’,{{...}}, ‘Mat’, [ ] , ‘additName1’, additVal1, ‘additName#’, additVal# ); `
+
+**Note:** Please ensure that if you have defined N formatName in total, you should have N name/value pairs for struct initialization. 
+
+> #### Example:
+
+```
+ Prot  = struct('T2Data',struct('Format',{{'TE(ms)'  'DropFirstEcho'  'OffsetTerm'}},...
+                                         'Mat', [10 20 30 ...],'DropFirstEcho',true, 'OffsetTerm', true));
+```
+
+From this definition above, it can be understood that T2Data is the name of the primary quantitative data which is also the first entry of MRIinputs. This data has an additional dimension (on top of its volumetric dimensions) and length of that dimension is in agreement with that of the ‘Mat’ vector. The values hold in mat vector are TE(ms). This protocol has additional fields of ‘DropFirstEcho’ and ‘OffsetTerm’ that are initialized by logical 1 by default. 
+
+#### >> Property 3: voxelwise << -----------------------------------------------------------------
+```
+        st           = [2000 0.7]; % starting point
+        lb           = [0   0.00001]; % lower bound
+        ub           = [6000   5]; % upper bound
+        fx           = [0     0]; % fix parameters
+```
