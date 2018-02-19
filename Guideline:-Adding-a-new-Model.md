@@ -75,7 +75,7 @@ end
 
 > This section will walk you through the necessary steps for bringing an essential functionality to your new model as a qMRLab component. 
 
-#### >> Property 1: MRIinputs << -----------------------------------------------------------------------
+#### >> Property 1: MRIinputs << ------------------------------------------------------------
 
 > MRIinputs is a 1xN cell array for N input files.
 
@@ -87,7 +87,7 @@ end
 `MRIinputs = {'VFAData','B1map','Mask'};`
  
  
-#### >> Property 2: xnames << ---------------------------------------------------------------------------
+#### >> Property 2: xnames << ----------------------------------------------------------------
 
 > xnames is a 1XN cell array for N output fields.
 
@@ -98,7 +98,7 @@ end
 > #### Example:
 `xnames = {‘T1’, ‘M0’} ; ` 
 
-#### >> Property 3: voxelwise << -------------------------------------------------------------------------
+#### >> Property 3: voxelwise << -------------------------------------------------------------
 
 `This property determines whether the present model undertakes a woxel-wise fitting or not. `
 
@@ -110,7 +110,7 @@ if not (e.g. mt_sat or noise_level) :
 
 `voxelwise = 0;`
 
-#### >> Property 4: Prot << ---------------------------------------------------------------------------------------------
+#### >> Property 4: Prot << ------------------------------------------------------------------
 
 > Prot (stands for protocol) is a struct of structs that contains necessary information for data fitting function. Default parameters assigned in this struct must be in agreement with the sample data (i.e. inputData1 in MRIinputs). 
 
@@ -154,10 +154,16 @@ More fields can be added to this struct definition according to your needs.
 
 From this definition above, it can be understood that T2Data is the name of the primary quantitative data which is also the first entry of MRIinputs. This data has an additional dimension (on top of its volumetric dimensions) and length of that dimension is in agreement with that of the ‘Mat’ vector. The values hold in mat vector are TE(ms). This protocol has additional fields of ‘DropFirstEcho’ and ‘OffsetTerm’ that are initialized by logical 1 by default. 
 
-#### >> Property 3: voxelwise << -----------------------------------------------------------------
+#### >> Property 5: Fitting Parameters << -----------------------------------------------------------------
+
+If applicable, define starting point, lower and upper bounds for optimization algorithms as follows: 
+
 ```
-        st           = [2000 0.7]; % starting point
-        lb           = [0   0.00001]; % lower bound
-        ub           = [6000   5]; % upper bound
-        fx           = [0     0]; % fix parameters
+        st           = [st1 st2 stN]; % starting point
+        lb           = [lb1 lb2 lbN]; % lower bound
+        ub           = [ub1 ub2 ubN]; % upper bound
 ```
+
+Define a binary vector to include certain entries of st, lb and ub.
+
+`fx           = [fx1 fx2 fxN]; % fix parameters`
