@@ -258,4 +258,4 @@ function FitResult = fit(obj,data)
 end
 ```
 
-As can be seen from the above example, FitResults struct will be loaded with multiple fields. Please refer [here](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Adding-a-new-Model#-property-2-xnames------------------------------------------------------------------) for the definition of those output field names as an object property.  
+As can be seen from the above example, FitResults struct will be loaded with multiple fields. Please refer [here](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Adding-a-new-Model#-property-2-xnames-----------------------------------------------------------------) for the definition of those output field names as an object property.  
