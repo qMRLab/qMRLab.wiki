@@ -276,18 +276,14 @@ As can be seen from the above example, `FitResults` struct will be loaded with m
 
 **Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
 
-#### >> Method 5: `plotModel`
+#### >> Method 5: `Sim_Single_Voxel_Curve`
 
 **Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
 
-#### >> Method 6: Sim_Single_Voxel_Curve
+#### >> Method 6: `Sim_Sensitivity_Analysis`
 
 **Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
 
-#### >> Method 7: Sim_Sensitivity_Analysis
-
-**Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
-
-#### >> Method 8: Sim_Multi_Voxel_Distribution
+#### >> Method 7: `Sim_Multi_Voxel_Distribution`
 
 **Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
