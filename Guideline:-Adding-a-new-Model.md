@@ -129,7 +129,7 @@ if not (e.g. mt_sat or noise_level) :
 
 ##### i) Parent field
 
-First argument in the following command gives the name of the parent field which is going to contain other structs. This parent field name must be identical with the name defined by inputData_1 (please see MRIinputs).
+First argument in the following command gives the name of the parent field which is going to contain other structs. This parent field name must be identical with the name defined by inputData_1 (please see [`MRIinputs`](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Adding-a-new-Model#-property-1-mriinputs)).
 
 > #### Template:
 `Prot = struct(‘**inputData_1**’, struct(...))`
@@ -242,7 +242,8 @@ By default, qMRLab models call `button2opts` function during instance constructi
 
 > `fit` member function in a qMRLab model class definition is responsible for parsing necessary object properties and passing them into an external model function, which is located at `qMRLab/Models_Functions/new_modelFolder/new_model_fit_function.m/`. 
 
-Each method may require an exclusive set of operations to shape data stored in the object before passing them into external new_model_fit_function. However, function is always designed as `FitResult = fit(obj,data)` for all Models: 
+Each method may require an exclusive set of operations to shape data stored in the object before passing them into external `new_model_fit_function`. However, function is always designed as `FitResult = fit(obj,data)` for all Models: 
+
 > #### Template:
 ```
  function FitResult = fit(obj,data)
@@ -265,8 +266,28 @@ function FitResult = fit(obj,data)
 end
 ```
 
-As can be seen from the above example, FitResults struct will be loaded with multiple fields. Please refer [here](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Adding-a-new-Model#-property-2-xnames-----------------------------------------------------------------) for the definition of those independent variable field names (xnames) as an object property.  
+As can be seen from the above example, `FitResults` struct will be loaded with multiple fields. Please refer [here](https://github.com/neuropoly/qMRLab/wiki/Guideline%3A-Adding-a-new-Model/_edit#-property-2-xnames) for the definition of those independent variable field names (`xnames`) as an object property.  
 
 #### >> Method 3: `equation`
 
+**Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
 
+#### >> Method 4: `plotModel`
+
+**Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
+
+#### >> Method 5: `plotModel`
+
+**Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
+
+#### >> Method 6: Sim_Single_Voxel_Curve
+
+**Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
+
+#### >> Method 7: Sim_Sensitivity_Analysis
+
+**Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
+
+#### >> Method 8: Sim_Multi_Voxel_Distribution
+
+**Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
