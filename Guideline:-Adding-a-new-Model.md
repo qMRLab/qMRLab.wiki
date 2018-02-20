@@ -306,4 +306,4 @@ Please start qMRLab GUI and test if the new model works without any problems.
 
 ### 9) Final step: Let us know! 
 
-Please create an issue and let qMRLab dev team know that a new model is ready to use. Our team will revise your new addition and merge your branch when it is ready. 
+Please create an issue and let qMRLab dev team know that a new model is ready to use. Our team will revise your new addition and merge your branch. 
