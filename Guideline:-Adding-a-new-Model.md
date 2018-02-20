@@ -95,7 +95,7 @@ end
 `MRIinputs = {'VFAData','B1map','Mask'};`
  
  
-#### >> Property 2: xnames << ----------------------------------------------------------------
+#### >> Property 2: xnames << ---------------------------------------------------------------
 
 > xnames is a 1XN cell array for N output fields.
 
@@ -257,3 +257,5 @@ function FitResult = fit(obj,data)
 
 end
 ```
+
+As can be seen from the above example, FitResults struct will be loaded with multiple fields. Please refer [here](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Adding-a-new-Model#-property-2-xnames------------------------------------------------------------------) for the definition of those output field names as an object property.  
