@@ -109,7 +109,7 @@ end
 
 #### >> Property 3: voxelwise << -------------------------------------------------------------
 
-`This property determines whether the present model undertakes a woxel-wise fitting or not. `
+> This property determines whether the present model undertakes a woxel-wise fitting or not.
 
 If it takes (e.g., inversion_recovery, mese_T2, qmt_bssfp etc.) :
 
@@ -226,9 +226,9 @@ By default, qMRLab models call `button2opts` function during instance constructi
 
 > #### Template:
 ```
- function obj = new_method_name()
-            obj.options = button2opts(obj.buttons);
-        end
+ function obj = new_method_name()    
+     obj.options = button2opts(obj.buttons);
+ end
 ```
 
 #### >> Method 2: Fit << ----------------------------------------------------
