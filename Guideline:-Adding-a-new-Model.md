@@ -20,11 +20,17 @@
 
 > An abstract class has been defined to ensure that common attributes such as qMRLab version and the name of the respective model, and common functions such as save/load object and controller functions are consistently present in all models. Therefore, all class definitions begin with: 
 
+> #### Template:
 `classdef new_model_name < AbstractModel`
+
+> #### Example:
+`classdef vfa_t1 < AbstractModel`
 
 ### 2) Help Commands
 
 > Keeping first block of comments of class definition scripts concise and organized is really important to help qMRLab’s documentation pipeline generate useful documentation. Please copy paste this template to the second line of your script and do not forget to modify it after having all information in hand: 
+
+> #### Template:
 ```
 % new_model_name: One-line explanation of model. <br>
 %<br>
@@ -65,6 +71,7 @@
 
 > One sample data for each module is hosted on OSF/qMRLab. Please share your sample data with agahkarakuzu@gmail.com, then insert the following as a placeholder. After your data is added to the OSF, you will receive a download link from qMRLab team in the shortest possible notice. 
 
+> #### Template:
 ```
 properties (Hidden=true)
     onlineData_url = ' ';
@@ -79,6 +86,7 @@ end
 
 > MRIinputs is a 1xN cell array for N input files.
 
+> #### Template:
 `MRIinputs = {'inputData_1', 'inputData_2', ‘inputData_N’};`
 
 **Note:** inputData_1 should contain the primary data for qMR fitting, e.g.:
@@ -91,6 +99,7 @@ end
 
 > xnames is a 1XN cell array for N output fields.
 
+> #### Template:
 `xnames = {'outputField_1', 'outputField2', 'outputField2'};`
 
 **Note:** outputField_1 should contain the name of the primary output for qMR fitting, e.g. for T1 mapping: 
@@ -118,12 +127,14 @@ if not (e.g. mt_sat or noise_level) :
 
 First argument in the following command gives the name of the parent field which is going to contain other structs. This parent field name must be identical with the name defined by inputData_1 (please see MRIinputs).
 
+> #### Template:
 `Prot = struct(‘**inputData_1**’, struct(...))`
 
 ##### ii) Format field
 
 This field describes the names of N protocol inputs. 
 
+> #### Template:
 `Prot = struct(‘inputData_1’, struct(**‘Format’,{{'_formatName1_'  'formatName2' ‘formatNameN’}**, ...))`
 
 **Note:** You can add units in a format name in parentheses such as TE(ms). Please ensure that you have no white spaces in formatNames. Otherwise, batch generation script will fail to initialize variables. For example:
@@ -135,12 +146,14 @@ Appropriate formatName: ‘EchoTimes’ or ‘TE(ms)’
 
 This field describes the vector that contains required data named by _formatName1_.
 
+> #### Template:
 `Prot = struct(‘_inputData_1_’, struct(‘Format’,{{...}}, **‘Mat’, [ val1 val2 val3 valN ]** , ....)`
 
 ##### iv) Additional fields 
 
 More fields can be added to this struct definition according to your needs. 
 
+> #### Template:
 `Prot = struct(‘_inputData_1_’, struct(‘Format’,{{...}}, ‘Mat’, [ ] , ‘additName1’, additVal1, ‘additName#’, additVal# ); `
 
 **Note:** Please ensure that if you have defined N formatName in total, you should have N name/value pairs for struct initialization. 
@@ -158,6 +171,7 @@ From this definition above, it can be understood that T2Data is the name of the 
 
 If applicable, define starting point, lower and upper bounds for optimization algorithms as follows: 
 
+> #### Template:
 ```
         st           = [st1 st2 stN]; % starting point
         lb           = [lb1 lb2 lbN]; % lower bound
@@ -166,12 +180,14 @@ If applicable, define starting point, lower and upper bounds for optimization al
 
 Define a binary vector to include certain entries of st, lb and ub.
 
+> #### Template:
 `fx           = [fx1 fx2 fxN]; % fix parameters`
 
 #### >> Property 6: Buttons << ----------------------------------------------------
 
 > You may want to add more than one fitting method in the same model or additional modifiable options in a certain fitting method. If this is the case, define your field names and their content as consequent pairs in buttons property. This property is also used to set simulation options. Button descriptions are transformed to model options during object construction.
 
+> #### Template:
 `buttons = {'selection_name',{'selectionOption1', 'selectionOption#' }}`
 
 In selection GUI, a droplist will appear with the selection_name label and selectionOption1 ... selectionOption# entries.
@@ -187,6 +203,7 @@ options = struct();
 ```
 If there is no need for adding options, please copy paste the following. Construction functions and GUI interactions will require existence of these properties even if they are empty.
 
+> #### Template:
 ```
 buttons = {}; 
 options = struct(); 
@@ -207,6 +224,7 @@ Sim_Optimize_Protocol_buttons = {'# of volumes',5,'Population size',100,'# of mi
 
 By default, qMRLab models call `button2opts` function during instance construction. If you would like to handle more operations during construction, you can modify this section according to your needs. 
 
+> #### Template:
 ```
  function obj = new_method_name()
             obj.options = button2opts(obj.buttons);
@@ -215,16 +233,27 @@ By default, qMRLab models call `button2opts` function during instance constructi
 
 #### >> Method 2: Fit << ----------------------------------------------------
 
-> `fit` member function in a qMRLab model class definition is responsible for parsing necessary object properties and passing them into an external model function, which is located at qMRLab/Models_Functions/new_modelFolder/new_model_fit_function.m/. 
+> `fit` member function in a qMRLab model class definition is responsible for parsing necessary object properties and passing them into an external model function, which is located at `qMRLab/Models_Functions/new_modelFolder/new_model_fit_function.m/`. 
 
-Each method may require an exclusive set of operations to shape data stored in the object before passing them into external new_model_fit_function. However, function prototype must be defined as follows for all Models: 
-
+Each method may require an exclusive set of operations to shape data stored in the object before passing them into external new_model_fit_function. However, function is always designed as `FitResult = fit(obj,data)` for all Models: 
+> #### Template:
 ```
- function **FitResult = fit(obj,data)**           
+ function FitResult = fit(obj,data)
             % Some operations 
             % Some other operations
             % Some controls 
             
-            [**FitResult**._op1_, **FitResult**._op#_] = new_model_fit_function(arg1, arg2, ..)
+            [FitResult.op1, FitResult.op2, ... FitResult.opN ] = new_model_fit_function(arg1, arg2, ...)
  end
+```
+> #### Example:
+```
+function FitResult = fit(obj,data)           
+         
+            flipAngles = (obj.Prot.VFAData.Mat(:,1))';
+            TR = obj.Prot.VFAData.Mat(:,2);
+            if ~isfield(data,'B1map'), data.B1map=1; end
+            [FitResult.M0, FitResult.T1] = mtv_compute_m0_t1(double(data.VFAData), flipAngles, TR(1), data.B1map);
+
+end
 ```
