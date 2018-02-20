@@ -168,9 +168,9 @@ Define a binary vector to include certain entries of st, lb and ub.
 
 `fx           = [fx1 fx2 fxN]; % fix parameters`
 
-#### >> Property 6: Selection Buttons & Options << ----------------------------------------------------
+#### >> Property 6: Buttons << ------------------------------------------
 
-> You may want to add more than one fitting method in the same model or additional modifiable options in a certain fitting method. If this is the case, define your field names and their content as consequent pairs in buttons property.
+> You may want to add more than one fitting method in the same model or additional modifiable options in a certain fitting method. If this is the case, define your field names and their content as consequent pairs in buttons property. This property is also used to set simulation options. Button descriptions are transformed to model options during object construction.
 
 `buttons = {'selection_name',{'selectionOption1', 'selectionOption#' }}`
 
@@ -190,4 +190,12 @@ If there is no need for adding options, please copy paste the following. Constru
 ```
 buttons = {}; 
 options = struct(); 
+```
+If your model is compatible with single voxel curve analysis (e.g. T1 or T2 map data), you can define simulation options in a similar way. You need to follow this convention:
+
+> #### Example:
+```
+Sim_Single_Voxel_Curve_buttons = {'SNR',50};
+Sim_Optimize_Protocol_buttons = {'# of volumes',5,'Population size',100,'# of migrations',100};
+
 ```
