@@ -1,0 +1,1 @@
+![](https://github.com/neuropoly/qMRLab/blob/master/docs/logo/qMR_logo_orig.png)
