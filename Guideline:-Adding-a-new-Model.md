@@ -82,9 +82,9 @@ end
 
 > This section will walk you through the necessary steps for bringing an essential functionality to your new model as a qMRLab component. 
 
-#### >> Property 1: MRIinputs << ------------------------------------------------------------
+#### >> Property 1: `MRIinputs`
 
-> MRIinputs is a 1xN cell array for N input files.
+> `MRIinputs` is a 1xN cell array for N input files.
 
 > #### Template:
 `MRIinputs = {'inputData_1', 'inputData_2', ‘inputData_N’};`
@@ -95,9 +95,9 @@ end
 `MRIinputs = {'VFAData','B1map','Mask'};`
  
  
-#### >> Property 2: xnames << ---------------------------------------------------------------
+#### >> Property 2: `xnames`
 
-> xnames is a 1XN cell array for N independent variable fields.
+> `xnames` is a 1XN cell array for N independent variable fields.
 
 > #### Template:
 `xnames = {'xField_1', 'xField2', 'xFieldN'};`
@@ -107,15 +107,15 @@ end
 > #### Example:
 `xnames = {‘T1’, ‘M0’} ; ` 
 
-**Note:** This property has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, please set xnames empty as follows: 
+**Note:** This property has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, please set `xnames` empty as follows: 
 
 `xnames = {} ; ` 
 
-#### >> Property 3: `voxelwise` << -------------------------------------------------------------
+#### >> Property 3: `voxelwise`
 
 > This property determines whether the present model undertakes a woxel-wise fitting or not.
 
-If it takes (e.g., inversion_recovery, mese_T2, qmt_bssfp etc.) :
+If it takes (e.g., `inversion_recovery`, `mese_T2`, `qmt_bssfp` etc.) :
 
 `voxelwise = 1;`
 
@@ -123,9 +123,9 @@ if not (e.g. mt_sat or noise_level) :
 
 `voxelwise = 0;`
 
-#### >> Property 4: Prot << ------------------------------------------------------------------
+#### >> Property 4: `Prot` 
 
-> Prot (stands for protocol) is a struct of structs that contains necessary information for data fitting function. Default parameters assigned in this struct must be in agreement with the sample data (i.e. inputData1 in MRIinputs). 
+> `Prot` (stands for protocol) is a struct of structs that contains necessary information for data fitting function. Default parameters assigned in this struct must be in agreement with the sample data (i.e. inputData1 in `MRIinputs`). 
 
 ##### i) Parent field
 
@@ -141,7 +141,7 @@ This field describes the names of N protocol inputs.
 > #### Template:
 `Prot = struct(‘inputData_1’, struct(**‘Format’,{{'_formatName1_'  'formatName2' ‘formatNameN’}**, ...))`
 
-**Note:** You can add units in a format name in parentheses such as TE(ms). Please ensure that you have no white spaces in formatNames. Otherwise, batch generation script will fail to initialize variables. For example:
+**Note:** You can add units in a format name in parentheses such as `TE(ms)`. Please ensure that you have no white spaces in formatNames. Otherwise, batch generation script will fail to initialize variables. For example:
 
 Inappropriate formatName: ~~‘Echo Times’ or ‘TE (ms)’~~ <br>
 Appropriate formatName: ‘EchoTimes’ or ‘TE(ms)’
@@ -171,7 +171,9 @@ More fields can be added to this struct definition according to your needs.
 
 From this definition above, it can be understood that T2Data is the name of the primary quantitative data which is also the first entry of MRIinputs. This data has an additional dimension (on top of its volumetric dimensions) and length of that dimension is in agreement with that of the ‘Mat’ vector. The values hold in mat vector are TE(ms). This protocol has additional fields of ‘DropFirstEcho’ and ‘OffsetTerm’ that are initialized by logical 1 by default. 
 
-#### >> Property 5: Fitting Parameters << ----------------------------------------------------
+#### >> Property 5: `st`, `lb`, `ub` and `fx`
+
+**Note:** If these properties are not applicable for the model you are about to include, you can skip this step.
 
 If applicable, define starting point, lower and upper bounds for optimization algorithms as follows: 
 
@@ -187,9 +189,10 @@ Define a binary vector to include certain entries of st, lb and ub.
 > #### Template:
 `fx           = [fx1 fx2 fxN]; % fix parameters`
 
-#### >> Property 6: Buttons << ----------------------------------------------------
 
-> You may want to add more than one fitting method in the same model or additional modifiable options in a certain fitting method. If this is the case, define your field names and their content as consequent pairs in buttons property. This property is also used to set simulation options. Button descriptions are transformed to model options during object construction.
+#### >> Property 6: `buttons`
+
+> You may want to add more than one fitting method in the same model or additional modifiable options in a certain fitting method. If this is the case, define your field names and their content as successive pairs in `buttons` property. This property is also used to set simulation options. Button descriptions are transformed to model `options` during object construction.
 
 > #### Template:
 `buttons = {'selection_name',{'selectionOption1', 'selectionOption#' }}`
@@ -222,7 +225,7 @@ Sim_Optimize_Protocol_buttons = {'# of volumes',5,'Population size',100,'# of mi
 ```
 ### 5) Setting Member Functions (Methods)
 
-#### >> Method 1: Constructor << ----------------------------------------------------
+#### >> Method 1: `Constructor`
 
 > Constructor is a special member function that is evoked upon the instantiation of an object from its class. This function has the same name as the class. For further details regarding constructor methods please visit [here](https://www.mathworks.com/help/matlab/matlab_oop/class-constructor-methods.html). 
 
@@ -235,7 +238,7 @@ By default, qMRLab models call `button2opts` function during instance constructi
  end
 ```
 
-#### >> Method 2: Fit << ------------------------------------------------------------
+#### >> Method 2: `fit`
 
 > `fit` member function in a qMRLab model class definition is responsible for parsing necessary object properties and passing them into an external model function, which is located at `qMRLab/Models_Functions/new_modelFolder/new_model_fit_function.m/`. 
 
@@ -264,6 +267,6 @@ end
 
 As can be seen from the above example, FitResults struct will be loaded with multiple fields. Please refer [here](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Adding-a-new-Model#-property-2-xnames-----------------------------------------------------------------) for the definition of those independent variable field names (xnames) as an object property.  
 
-#### >> Method 2: Equation << ------------------------------------------------------------
+#### >> Method 3: `equation`
 
 
