@@ -168,7 +168,7 @@ Define a binary vector to include certain entries of st, lb and ub.
 
 `fx           = [fx1 fx2 fxN]; % fix parameters`
 
-#### >> Property 6: Buttons << ------------------------------------------
+#### >> Property 6: Buttons << ----------------------------------------------------
 
 > You may want to add more than one fitting method in the same model or additional modifiable options in a certain fitting method. If this is the case, define your field names and their content as consequent pairs in buttons property. This property is also used to set simulation options. Button descriptions are transformed to model options during object construction.
 
@@ -198,4 +198,33 @@ If your model is compatible with single voxel curve analysis (e.g. T1 or T2 map 
 Sim_Single_Voxel_Curve_buttons = {'SNR',50};
 Sim_Optimize_Protocol_buttons = {'# of volumes',5,'Population size',100,'# of migrations',100};
 
+```
+### 5) Setting Member Functions (Methods)
+
+#### >> Method 1: Constructor << ----------------------------------------------------
+
+> Constructor is a special member function that is evoked upon the instantiation of an object from its class. This function has the same name as the class. For further details regarding constructor methods please visit [here](https://www.mathworks.com/help/matlab/matlab_oop/class-constructor-methods.html). 
+
+By default, qMRLab models call `button2opts` function during instance construction. If you would like to handle more operations during construction, you can modify this section according to your needs. 
+
+```
+ function obj = new_method_name()
+            obj.options = button2opts(obj.buttons);
+        end
+```
+
+#### >> Method 2: Fit << ----------------------------------------------------
+
+> `fit` member function in a qMRLab model class definition is responsible for parsing necessary object properties and passing them into an external model function, which is located at qMRLab/Models_Functions/new_modelFolder/new_model_fit_function.m/. 
+
+Each method may require an exclusive set of operations to shape data stored in the object before passing them into external new_model_fit_function. However, function prototype must be defined as follows for all Models: 
+
+```
+ function **FitResult = fit(obj,data)**           
+            % Some operations 
+            % Some other operations
+            % Some controls 
+            
+            [**FitResult**._op1_, **FitResult**._op#_] = new_model_fit_function(arg1, arg2, ..)
+ end
 ```
