@@ -231,7 +231,7 @@ By default, qMRLab models call `button2opts` function during instance constructi
  end
 ```
 
-#### >> Method 2: Fit << ----------------------------------------------------
+#### >> Method 2: Fit << ------------------------------------------------------------
 
 > `fit` member function in a qMRLab model class definition is responsible for parsing necessary object properties and passing them into an external model function, which is located at `qMRLab/Models_Functions/new_modelFolder/new_model_fit_function.m/`. 
 
