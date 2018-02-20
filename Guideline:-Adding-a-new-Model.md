@@ -287,3 +287,9 @@ As can be seen from the above example, `FitResults` struct will be loaded with m
 #### >> Method 7: `Sim_Multi_Voxel_Distribution`
 
 **Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
+
+### 6) Adding `Model_Function`
+
+> qMRLab prefers to store fitting functions and other complex functions separate from class definitions. These functions are placed at `qMRLab/Models_functions/` and called by respective `fit` member functions.
+
+Please create a folder as `qMRLab/Models_functions/new_model_folder` and place your functions there. 
