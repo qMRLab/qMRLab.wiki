@@ -78,7 +78,7 @@ properties (Hidden=true)
 end
 ```
 
-### 4) Setting Properties
+### 4) Set Properties
 
 > This section will walk you through the necessary steps for bringing an essential functionality to your new model as a qMRLab component. 
 
@@ -223,7 +223,7 @@ Sim_Single_Voxel_Curve_buttons = {'SNR',50};
 Sim_Optimize_Protocol_buttons = {'# of volumes',5,'Population size',100,'# of migrations',100};
 
 ```
-### 5) Setting Member Functions (Methods)
+### 5) Set Member Functions (Methods)
 
 #### >> Method 1: `Constructor`
 
@@ -288,7 +288,7 @@ As can be seen from the above example, `FitResults` struct will be loaded with m
 
 **Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
 
-### 6) Adding `Model_Function`
+### 6) Add `Model_Function`
 
 > qMRLab prefers to store fitting functions and other complex functions separate from class definitions. These functions are placed at `qMRLab/Models_functions/` and called by respective `fit` member functions.
 
