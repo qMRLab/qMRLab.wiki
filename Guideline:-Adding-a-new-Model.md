@@ -97,17 +97,21 @@ end
  
 #### >> Property 2: xnames << ---------------------------------------------------------------
 
-> xnames is a 1XN cell array for N output fields.
+> xnames is a 1XN cell array for N independent variable fields.
 
 > #### Template:
-`xnames = {'outputField_1', 'outputField2', 'outputField2'};`
+`xnames = {'xField_1', 'xField2', 'xFieldN'};`
 
-**Note:** outputField_1 should contain the name of the primary output for qMR fitting, e.g. for T1 mapping: 
+**Note:** The first xField (xField_1) should contain the name of the primary output from a qMR fitting, e.g. for T1 mapping: 
 
 > #### Example:
 `xnames = {‘T1’, ‘M0’} ; ` 
 
-#### >> Property 3: voxelwise << -------------------------------------------------------------
+**Note:** This property has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, please set xnames empty as follows: 
+
+`xnames = {} ; ` 
+
+#### >> Property 3: `voxelwise` << -------------------------------------------------------------
 
 > This property determines whether the present model undertakes a woxel-wise fitting or not.
 
@@ -258,4 +262,8 @@ function FitResult = fit(obj,data)
 end
 ```
 
-As can be seen from the above example, FitResults struct will be loaded with multiple fields. Please refer [here](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Adding-a-new-Model#-property-2-xnames-----------------------------------------------------------------) for the definition of those output field names as an object property.  
+As can be seen from the above example, FitResults struct will be loaded with multiple fields. Please refer [here](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Adding-a-new-Model#-property-2-xnames-----------------------------------------------------------------) for the definition of those independent variable field names (xnames) as an object property.  
+
+#### >> Method 2: Equation << ------------------------------------------------------------
+
+
