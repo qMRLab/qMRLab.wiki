@@ -10,7 +10,7 @@
 
 **Important:** First, please see [Rules: Naming conventions](https://github.com/neuropoly/qMRLab/wiki/Rules:-Naming-Conventions) for naming classes, functions, methods and variables. 
 
-> After ironing out kinks about naming and placement of the new model class definition (please update registration form if any changes have been made), you are set to start scripting. 
+> After ironing out kinks about naming and placement of the new model class definition (please update registration form if any changes have been made), you are set to start scripting. Please make sure that you are going to work on a new branch to add your new model, also see our [GitHub rules](https://github.com/neuropoly/qMRLab/wiki/Rules:-GitHub-Practices).
 
 ## Class Definition
 
@@ -290,6 +290,20 @@ As can be seen from the above example, `FitResults` struct will be loaded with m
 
 ### 6) Add `Model_Function`
 
-> qMRLab prefers to store fitting functions and other complex functions separate from class definitions. These functions are placed at `qMRLab/Models_functions/` and called by respective `fit` member functions.
+> qMRLab prefers storing fitting functions (and other complex functions) separate from class definitions. These functions are placed at `qMRLab/Models_functions/` and called by respective `fit` (or other) member functions.
 
 Please create a folder as `qMRLab/Models_functions/new_model_folder` and place your functions there. 
+
+### 7) Control Batch Generation
+
+> If all property/method definitions are made correctly and OSF link is defined, `qMRGenBatch(new_model_name)` should download sample data and create a `new_model_name_batch.m` under `new_model_name_demo` folder. 
+
+Please test if `new_model_name_batch.m ` works without any problems. 
+
+### 8) Control GUI
+
+Please start qMRLab GUI and test if the new model works without any problems. 
+
+### 9) Final step: Let us know! 
+
+Please create an issue and let qMRLab dev team know that a new model is ready to use. Our team will revise your new addition and merge your branch. 
