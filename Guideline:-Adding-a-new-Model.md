@@ -107,8 +107,6 @@ end
 > #### Example:
 `xnames = {‘T1’, ‘M0’} ; ` 
 
-**Note:**  `xnames` should include all the outputs i.e. FA, MD,residue etc. (example from dti).
-
 **Note:** This property has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, please set `xnames` empty as follows: 
 
 `xnames = {} ; ` 
