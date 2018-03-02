@@ -45,5 +45,44 @@ Opt.OptionB = obj.options.OptionB;
 ```
 
 ### Controlling for qData and Mask dimensions 
-To be edited. 
 
+```
+% Data and Mask dimension standardization block 
+
+if Opt.voxelwise == 1
+
+qMeta = struct(); 
+qMeta.datDim = size(qData);
+
+% datDim = [vDim X vDim X vDim] X [qDim] 
+
+if ndim(qData) == 4  % 3D Volume 
+    
+    qMeta.nvDim = 3; 
+    qMeta.numVox = qMeta.datDim(1)*qMeta.datDim(2)*qMeta.datDim(3);
+    qMeta.numQnt = qMeta.datDim(4);
+           
+        
+elseif ndim(qData) == 3 % 2D Slice 
+    
+    qMeta.nvDim = 2; 
+    qMeta.numVox = qMeta.datDim(1)*qMeta.datDim(2);
+    qMeta.numQnt = qMeta.datDim(3);
+     
+elseif ndim(qData) == 2 % Single voxel fit (ROA) 
+    
+    qMeta.nvDim = 1; 
+    qMeta.numVox = qMeta.datDim(1);
+    qMeta.numQnt = qMeta.datDim(2);
+    
+    
+end
+
+yData = reshape(qData,[qMeta.numVox qMeta.numQnt]);
+
+if ROI_flag
+    Mask = reshape(Mask,[qMeta.numVox,1]);
+end
+
+end
+```
