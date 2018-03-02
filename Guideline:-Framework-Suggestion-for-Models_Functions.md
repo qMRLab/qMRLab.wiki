@@ -18,8 +18,11 @@ Other options are cloned from [`buttons`](https://github.com/neuropoly/qMRLab/wi
 
 **Note**: Option definitions in [`buttons`](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Adding-a-new-Model#-property-6-buttons) property allow the inclusion of white spaces e.g.:
 
+```
 buttons = {'Option A',{'Selection1','Selection2'}}; 
 options = struct(); 
+
+```
 
 Those white spaces will be removed during object construction by `button2opts` and will be appended under `obj.options.` field. Then remaining fields for Opt can be defined as follows: 
 
