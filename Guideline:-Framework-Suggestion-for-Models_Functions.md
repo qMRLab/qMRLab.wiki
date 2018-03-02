@@ -8,7 +8,7 @@ To be edited.
 
 ### Opt fields 
 
-> Field assignments of this `Opt` struct must be done within the scope of `fit` member function of the Model. 
+> Field assignments of this `Opt` struct must be done within the scope of [`fit`](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Adding-a-new-Model#-method-2-fit) member function of the Model. 
 
 Including `[voxelwise](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Adding-a-new-Model#-property-3-voxelwise)` to this structure is suggested for better handling of input data and mask. 
 
