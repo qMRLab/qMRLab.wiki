@@ -47,6 +47,8 @@ Opt.OptionB = obj.options.OptionB;
 ### Controlling for qData and Mask dimensions 
 
 ```
+If not a voxelwise, then qData is a clone of obj.data. 
+
 % Data and Mask dimension standardization block 
 
 if Opt.voxelwise == 1
