@@ -1,9 +1,11 @@
-To be edited. 
+
 
 ***
-
+To be edited. 
 `[outputArguments] = fit_function_name(qData,qInput1, qInput2, qInputN ..., Opt, varargin)`
-
+`yData`
+`xData`
+`qMeta`
 ***
 
 ### Opt fields 
@@ -35,5 +37,5 @@ Opt.OptionB = obj.options.OptionB;
 ```
 
 ### Controlling for qData and Mask dimensions 
-
+To be edited. 
 
