@@ -1,6 +1,10 @@
 To be edited. 
 
+***
+
 `[outputArguments] = fit_function_name(qData,qInput1, qInput2, qInputN ..., Opt, varargin)`
+
+***
 
 ### Opt fields 
 
