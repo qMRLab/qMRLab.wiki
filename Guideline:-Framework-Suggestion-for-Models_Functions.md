@@ -3,9 +3,17 @@
 ***
 To be edited. 
 `[outputArguments] = fit_function_name(qData,qInput1, qInput2, qInputN ..., Opt, varargin)`
-`yData`
-`xData`
-`qMeta`
+
+```
+yData
+xData
+% datDim = [vDim X vDim X vDim] X [qDim] 
+qMeta.datDim 
+qMeta.numVox
+qMeta.numQnt
+```
+
+New sanityCheck will raise error if length of xData is inconsistent with qDim 
 ***
 
 ### Opt fields 
