@@ -94,7 +94,8 @@ end
 > #### Example:
 `MRIinputs = {'VFAData','B1map','Mask'};`
  
- 
+**Upcoming feature** Optional inputs.  
+
 #### >> Property 2: `xnames`
 
 > `xnames` is a 1XN cell array for N independent variable fields.
