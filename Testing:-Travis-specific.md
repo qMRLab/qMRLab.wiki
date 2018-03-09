@@ -41,7 +41,7 @@ script:
 
 ### Test travis w/o push
 
-* If you sign up for an account to TRAVIS (or link it to your Github account?), you can refresh builds there without pushing a commit. https://stackoverflow.com/questions/17606874/trigger-a-travis-ci-rebuild-without-pushing-a-commit
+* If you sign up for an account to TRAVIS (or link it to your Github account?), you can refresh builds there without pushing. Please visit [here](a commit. https://stackoverflow.com/questions/17606874/trigger-a-travis-ci-rebuild-without-pushing-a-commit) for further details.
 
 * Or you can use Docker. Details can be found [here](https://stackoverflow.com/questions/21053657/how-to-run-travis-ci-locally).
 
