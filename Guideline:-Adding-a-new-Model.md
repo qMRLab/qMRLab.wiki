@@ -69,7 +69,7 @@
 
 **Important:** Please visit Rules: Naming Conventions/Sample Data first. Following these simple rules for naming of the sample data warrants functionality for automatic generation of the batch examples, documentation and continuous integration. 
 
-> One sample data for each module is hosted on OSF/qMRLab. Please share your sample data with agahkarakuzu@gmail.com, then insert the following as a placeholder. After your data is added to the OSF, you will receive a download link from qMRLab team in the shortest possible notice. 
+> One sample data for each module is hosted on OSF/qMRLab. Please see [here](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Uploading-sample-data) for the procedure to upload your sample data.
 
 > #### Template:
 ```
