@@ -39,9 +39,9 @@ script:
 
 * In the testing scripts,  environment variables are used (e.g. setenv('ISTRAVIS','1')). Use these variables to make test faster. For instance in FitData.m, the variable ISTRAVIS is used to prevent fitting more than 2 voxels. 
 
-### Test travis w/o push
+### Test travis w/o pushing a commit
 
-* If you sign up for an account to TRAVIS (or link it to your Github account?), you can refresh builds there without pushing. Please visit [here](a commit. https://stackoverflow.com/questions/17606874/trigger-a-travis-ci-rebuild-without-pushing-a-commit) for further details.
+* If you sign up for an account to TRAVIS (or link it to your Github account?), you can refresh builds there without pushing a commit. Please visit [here](https://stackoverflow.com/questions/17606874/trigger-a-travis-ci-rebuild-without-pushing-a-commit) for further details.
 
 * Or you can use Docker. Details can be found [here](https://stackoverflow.com/questions/21053657/how-to-run-travis-ci-locally).
 
