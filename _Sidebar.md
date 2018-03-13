@@ -1,1 +1,0 @@
-[dene](www.google.com)
