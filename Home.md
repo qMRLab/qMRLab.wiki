@@ -36,6 +36,7 @@ We opted to design an intuitive **graphical user interface (GUI)** to import rea
 
 * [Generating documentation](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Documentation)
 * [Adding a New Model](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Adding-a-new-Model)
+* [Adding Fit function for a Model](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Framework-Suggestion-for-Models_Functions)
 * [Uploading Sample Data](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Uploading-sample-data)
 
 ### Continuous Integration
