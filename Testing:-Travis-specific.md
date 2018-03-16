@@ -1,3 +1,5 @@
+![](https://travis-ci.com/images/logos/TravisCI-Full-Color.png)
+
 # What is Travis? 
 Travis is a continuous integration service. Each push, on any branch, triggers a test:
 
