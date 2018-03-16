@@ -14,11 +14,11 @@
 
 > Generally, qData dimensionality respects one of the following:
 
-* qData might be a 3D volume (vDim=3) with an additional dimension of varying quantitative parameters (qDim = 1). 
+* 3D volume (vDim=3) with an additional dimension of varying quantitative parameters (qDim = 1). 
 
-* qData might be a 2D slice (vDim = 2) with an additional dimension of varying quantitative parameters (qDim = 1). 
+* 2D slice (vDim = 2) with an additional dimension of varying quantitative parameters (qDim = 1). 
 
-* qData might be a point (vDim = 1) with an additional dimension of varying quantitative parameters (qDim = 1). 
+* A single point (vDim = 1) with an additional dimension of varying quantitative parameters (qDim = 1). 
 
 
 ***
