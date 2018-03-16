@@ -6,7 +6,7 @@ Thank you for considering to contribute to the standardization of quantiative Ma
 ![](https://user-images.githubusercontent.com/25881789/29105019-01325984-7c98-11e7-9d23-1fb94c23339d.png)
 ### A brief look at the qMRLab 
 
-qMRlab is a powerful, open source, scalable, easy to use and intuitive tool for qMR data simulation, fitting and analysis. The program consists of major components: 
+qMRlab is a powerful, open source, scalable, easy to use and intuitive tool for qMR data simulation, fitting and analysis. The program consists of two major components: 
 - qMR data simulators
 - qMR data fitting & visualization interfaces.
 
