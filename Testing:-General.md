@@ -1,3 +1,5 @@
+![](https://wp-test.sencha.com/wp-content/uploads/2016/02/icon-sencha-test-archiver-1.png)
+
 See Mathieu's repo: [matlab_tests](https://github.com/mathieuboudreau/matlab_tests)  
 It shows how to unit test a very simple function (sum of two numbers) using Matlab's class-based testing framework. Highly commented code.
 
@@ -14,6 +16,9 @@ moxunit_runtests -recursive
 
 Create one testing file per function that needs to be tested.
 
+![](https://travis-ci.com/images/logos/TravisCI-Full-Color.png)
+
 # Travis
+
 Travis, a continuous testing solution, launch the tests after each push: https://travis-ci.org/neuropoly/qMRLab
 You will receive an email if a test function didn't pass through
