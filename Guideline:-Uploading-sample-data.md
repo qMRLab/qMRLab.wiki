@@ -1,3 +1,5 @@
+![](https://crunchbase-production-res.cloudinary.com/image/upload/c_lpad,h_256,w_256,f_auto,q_auto:eco/v1454035075/suixeeieaqexpwynfnkg.png)
+
 Sample data are hosted [here](https://osf.io/tmdfu/). We highly encourage qMRLab contributors to have an account on Open Science Framework to follow this data repo. 
 
 Sample data main folder attains the same name with the model. 
