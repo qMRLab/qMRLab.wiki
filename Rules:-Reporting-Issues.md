@@ -1,3 +1,4 @@
+![](https://leantesting.com/wp-content/uploads/2015/04/logo-email-e1430168687881.png)
 ### A good problem statement matters. 
 
 > ### Please provide sufficient and clear information about the problem that you are facing or the suggestion you are about to make. 
