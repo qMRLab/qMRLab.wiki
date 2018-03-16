@@ -169,6 +169,7 @@ end
 ***
 ### Actual Fit Process
 ![](https://cdn.kastatic.org/genfiles/topic-icons/icons/arithmetic.png-af7472-128c.png)
+
 A generic template is not present for this section. 
 
 However some rules apply:  
@@ -180,6 +181,7 @@ However some rules apply:
 ***
 ### Restoring image from vector 
 ![](http://icons.iconarchive.com/icons/iconsmind/outline/128/Restore-Window-icon.png)
+
 Simply use variables defined in [nomenclature of variables](https://github.com/neuropoly/qMRLab/wiki/Guideline%3A-Framework-Suggestion-for-Models_Functions/_edit#nomenclature-of-variables) as followed: 
 
 > **Template:**
