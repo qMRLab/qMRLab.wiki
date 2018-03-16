@@ -1,3 +1,5 @@
+![](https://crunchbase-production-res.cloudinary.com/image/upload/c_lpad,h_256,w_256,f_auto,q_auto:eco/v1414518632/n9fvtjnsoruein071juw.jpg)
+
 # Instructions to generate the doc
 
 Please use the template of the following function for any new models:
@@ -36,6 +38,8 @@ To visualize what the doc would look like on the web (i.e. without building thro
   - add batch example to methods.rst table of contents tree
 
 ## Dependencies
+![](https://cdn4.iconfinder.com/data/icons/thin-hierarchy/24/thin-1495_relations_structure_dependency_connections-128.png)
+
 To generate documentation, you need following tools installed on your local machine: 
 
 * [python](https://www.python.org/)
