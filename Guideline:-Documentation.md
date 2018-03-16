@@ -1,4 +1,4 @@
-![](https://crunchbase-production-res.cloudinary.com/image/upload/c_lpad,h_256,w_256,f_auto,q_auto:eco/v1414518632/n9fvtjnsoruein071juw.jpg)
+![](https://media.readthedocs.com/corporate/img/header-logo.png)
 
 # Instructions to generate the doc
 
