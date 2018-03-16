@@ -26,7 +26,7 @@
 > #### Example:
 `classdef vfa_t1 < AbstractModel`
 
-### 2) Help Commands
+### 2) Help Commands (a.k.a. Function Headers)
 
 > Keeping first block of comments of class definition scripts concise and organized is really important to help qMRLab’s documentation pipeline generate useful documentation. Please copy paste this template to the second line of your script and do not forget to modify it after having all information in hand: 
 
