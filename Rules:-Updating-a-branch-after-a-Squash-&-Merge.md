@@ -1,3 +1,5 @@
+![](https://docs.microsoft.com/en-us/vsts/git/_img/regular_branch_merge.png)
+
 [Squash & Merge](https://github.com/blog/2141-squash-your-commits), the default merge option for qMRLab pull requests, combines all individual commits from a branch into a single commit during the merge.
 
 If you are working on a branch that was originally branched off one that has since been Squashed & Merged, you will likely notice that all the individual commits from that branch are still in yours, but not in master. In the [branches page](https://github.com/neuropoly/qMRLab/branches), it will appear as if you are several more commits ahead of master than you may really be.
