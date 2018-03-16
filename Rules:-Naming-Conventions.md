@@ -1,3 +1,4 @@
+![](https://buckleysandler.com/sites/all/themes/buckleysandler/img/blogicons/icon-1557.png)
 ## Class names:
 
 Since the last qMRLab Hackathon, **class names are composed of lowercase characters** (e.g., vfa_t1, inversion_recovery, mt_sat, noise_level). 
