@@ -1,5 +1,7 @@
+![](http://www.3dmedicalprint.com/userupload/editorupload/files/images/icon_3.png)
+
 # Model
-An Model example can be found in `qMRLab/Models/UnderDevelopment/CustomExample.m`
+A Model example can be found in `qMRLab/Models/UnderDevelopment/CustomExample.m`
 
 # Retrocompatibility
 When loading a model, the method `loadobj` (in AbstractClass) is used.  
