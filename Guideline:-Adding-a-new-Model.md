@@ -1,3 +1,4 @@
+![](https://www.shareicon.net/data/128x128/2015/09/28/647989_add_512x512.png)
 # Do not forget to register your model! 
 
 ### Please Fill out the Model Registration Form
@@ -13,11 +14,11 @@
 > After ironing out kinks about naming and placement of the new model class definition (please update registration form if any changes have been made), you are set to start scripting. Please make sure that you are going to work on a new branch to add your new model, also see our [GitHub rules](https://github.com/neuropoly/qMRLab/wiki/Rules:-GitHub-Practices).
 
 ## Class Definition
-
+![](http://www.advancedqtp.com/DemoMTW/img/gen/oop.png)
 > If you are not familiar with classes and objects on Matlab/Octave, [this quick read](https://www.mathworks.com/help/matlab/matlab_oop/classes-in-the-matlab-language.html) can be fairly helpful. 
 
 ### 1) Inherit from the superclass
-
+![](http://help.pragmaticworks.com/docxpress/lib/DOCxLAIcon.png)
 > An abstract class has been defined to ensure that common attributes such as qMRLab version and the name of the respective model, and common functions such as save/load object and controller functions are consistently present in all models. Therefore, all class definitions begin with: 
 
 > #### Template:
@@ -27,7 +28,7 @@
 `classdef vfa_t1 < AbstractModel`
 
 ### 2) Help Commands (a.k.a. Function Headers)
-
+![](http://www.iconninja.com/files/162/237/158/app-help-icon.png)
 > Keeping first block of comments of class definition scripts concise and organized is really important to help qMRLab’s documentation pipeline generate useful documentation. Please copy paste this template to the second line of your script and do not forget to modify it after having all information in hand: 
 
 > #### Template:
@@ -66,6 +67,7 @@
 ```
 
 ### 3) Link to the sample data
+![](https://static1.squarespace.com/static/53beb587e4b06a18346bdda0/t/596cdabfcd39c35d82bc5098/1515769415353/connection%3A+link+to+EHR+Data+Conversion)
 
 **Important:** Please visit Rules: Naming Conventions/Sample Data first. Following these simple rules for naming of the sample data warrants functionality for automatic generation of the batch examples, documentation and continuous integration. 
 
@@ -79,7 +81,7 @@ end
 ```
 
 ### 4) Set Properties
-
+![](https://image.flaticon.com/icons/png/128/53/53487.png)
 > This section will walk you through the necessary steps for bringing an essential functionality to your new model as a qMRLab component. 
 
 #### >> Property 1: `MRIinputs`
@@ -225,7 +227,7 @@ Sim_Optimize_Protocol_buttons = {'# of volumes',5,'Population size',100,'# of mi
 
 ```
 ### 5) Set Member Functions (Methods)
-
+![](https://findicons.com/files/icons/2338/reflection/128/gear.png)
 #### >> Method 1: `Constructor`
 
 > Constructor is a special member function that is evoked upon the instantiation of an object from its class. This function has the same name as the class. For further details regarding constructor methods please visit [here](https://www.mathworks.com/help/matlab/matlab_oop/class-constructor-methods.html). 
@@ -290,21 +292,24 @@ As can be seen from the above example, `FitResults` struct will be loaded with m
 **Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
 
 ### 6) Add `Model_Function`
-
+![](https://static1.squarespace.com/static/598b1ad0a803bb87a907fe22/t/59ae50deccc5c59341853ada/1505403427568/spine-specific-integrative-approach.png)
 > qMRLab prefers storing fitting functions (and other complex functions) separate from class definitions. These functions are placed at `qMRLab/Models_functions/` and called by respective `fit` (or other) member functions.
 
-Please create a folder as `qMRLab/Models_functions/new_model_folder` and place your functions there. 
+Please create a folder as `qMRLab/Models_functions/new_model_folder` and place your functions there. Please read [detailed documentation regarding this step](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Framework-Suggestion-for-Models_Functions).
 
 ### 7) Control Batch Generation
+![](https://cdn1.iconfinder.com/data/icons/feather-2/24/check-square-128.png)
 
 > If all property/method definitions are made correctly and OSF link is defined, `qMRGenBatch(new_model_name)` should download sample data and create a `new_model_name_batch.m` under `new_model_name_demo` folder. 
 
 Please test if `new_model_name_batch.m ` works without any problems. 
 
 ### 8) Control GUI
+![](https://static1.squarespace.com/static/58ff800159cc68ed0998d8f7/t/596429cb1e5b6c5f1f4072b9/1499736528338/)
 
 Please start qMRLab GUI and test if the new model works without any problems. 
 
 ### 9) Final step: Let us know! 
+![](https://cdn4.iconfinder.com/data/icons/user-management-soft/512/speaker_volume_communication_megaphone_announce_announcement_loudspeaker-128.png)
 
 Please create an issue and let qMRLab dev team know that a new model is ready to use. Our team will revise your new addition and merge your branch. 
