@@ -1,4 +1,6 @@
+![](http://www.gregpike.net/wp-content/plugins/better-github-widget/octocat.png)
 # Installing qMRLab
+
 To install, use git (because you are a developer):
 1. Open a terminal
 2. change directory to folder you want to install qMRLab
