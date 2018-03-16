@@ -1,4 +1,4 @@
-![](https://www.protlr.com/system/comfy/cms/files/files/000/000/006/original/Blueprint_2x.png)
+![](https://www.dataknowhow.co.uk/media/1050/dkh-main-icons_database-migration.png)
 
 > Currently supported file types are **.mat** and **.nii** files. Your files should respect the following:
 
