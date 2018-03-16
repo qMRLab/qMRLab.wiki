@@ -23,7 +23,7 @@
 
 ***
 
-### Defining a function to be called by `model::fit` method for fitting qData
+### Defining a function to be called by `model::fit` method for qData fitting
 
 > **Template:**
 
