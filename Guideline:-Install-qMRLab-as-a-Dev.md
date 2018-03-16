@@ -8,4 +8,6 @@ To install, use git (because you are a developer):
 2. clone qMRLab
 `git clone https://github.com/neuropoly/qMRLab.git`
 
+![](https://chocolatey.org/content/packageimages/SourceTree.2.4.8.0.png)
+
 Use SourceTree: https://www.sourcetreeapp.com/
