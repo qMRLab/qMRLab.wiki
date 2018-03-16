@@ -1,7 +1,9 @@
+![](https://image.flaticon.com/icons/png/128/69/69045.png)
 ### Welcome to the developers page for qMRLab
 Thank you for considering to contribute to the standardization of quantiative Magnetic Resonance Imaging! 
 
 ***
+![](https://user-images.githubusercontent.com/25881789/29105019-01325984-7c98-11e7-9d23-1fb94c23339d.png)
 ### A brief look at the qMRLab 
 
 qMRlab is a powerful, open source, scalable, easy to use and intuitive tool for qMR data simulation, fitting and analysis. The program consists of major components: 
@@ -13,10 +15,9 @@ qMRlab is a powerful, open source, scalable, easy to use and intuitive tool for 
 We opted to design an intuitive **graphical user interface (GUI)** to import real-world qMR data, fit them using the selected fitting procedure, and visualize the resulting parameters maps. Moreover, qMRLab comes along with a useful **command line interface (CLI)** for users who would like to look under the hood and use its sub-components in their analysis pipeline.   
 
 > #### qMRLab's motto is _Quantitative MRI, under one umbrella._ The following sections will provide useful documentation for you to help make this umbrella withstand strong irreproducibility winds.  
-
+***
 ### Rules for the developer
 
-***
 > We have a set of easy to follow rules for sustaining a systematic development environment. You are kindly asked to take a look at them:
 
 * [GIT Rules](https://github.com/neuropoly/qMRLab/wiki/Rules:-GitHub-Practices)
@@ -28,10 +29,9 @@ We opted to design an intuitive **graphical user interface (GUI)** to import rea
 * [Model Specific](https://github.com/neuropoly/qMRLab/wiki/Rules:-Model-Specific)
 * [GUI Rules](https://github.com/neuropoly/qMRLab/wiki/Rules:-GUI)
 
-
-### Contribution guidelines for the developer
-
 ***
+### Contribution guidelines 
+
 > Before getting your hands dirty with qMRLab as a developer, please download qMRLab to your local machine as described in [here](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Install-qMRLab-as-a-Dev).
 
 * [Generating documentation](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Documentation)
@@ -39,9 +39,10 @@ We opted to design an intuitive **graphical user interface (GUI)** to import rea
 * [Adding Fit function for a Model](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Framework-Suggestion-for-Models_Functions)
 * [Uploading Sample Data](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Uploading-sample-data)
 
-### Continuous Integration
-
 ***
+### Continuous Integration
+![](https://cdn.iconscout.com/public/images/icon/free/png-128/travis-ci-company-brand-logo-311cc0f04afe9493-128x128.png)
+
 
 > After each change made in the code, qMRLab evokes a testing procedure to ensure that independently developed software pieces still can work together: 
 
