@@ -1,3 +1,5 @@
+![](https://www.protlr.com/system/comfy/cms/files/files/000/000/006/original/Blueprint_2x.png)
+
 > Currently supported file types are **.mat** and **.nii** files. Your files should respect the following:
 
 * For .mat files, the name of the file can be anything, but the array it contains should be named appropriately: MTdata (for the actual MT data array) or R1map / B1map / B0map / Mask respectively for a R1 / B1 / B0 or Mask file. Names are case-sensitive.
