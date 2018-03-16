@@ -1,5 +1,5 @@
 ### Nomenclature of variables 
-
+![](https://iupac.org/cms/wp-content/plugins/tds-iupac/assets/images/activity.png)
 1. **qData**: Quantitative raw data. <br>
 1. **qDim**: Dimension at which quantitative parameters vary. <br>
 1. **vDim**: Volumetric dimension. 
@@ -24,7 +24,7 @@
 ***
 
 ### Defining a function to be called by `model::fit` method for qData fitting
-
+![](https://cdn0.iconfinder.com/data/icons/documents-vol-1/48/07-128.png)
 > **Template:**
 
 `function [outputArguments] = fit_function_name(qData,xData, qInput1, qInput2 ..., Opt, varargin)`
@@ -39,7 +39,7 @@ Consistency between these variables is controlled by `sanityCheck` method descri
 ***
 
 ### Checking input arguments
-
+![](http://www.freeiconspng.com/uploads/input-icon-5.png)
 > Some inputs may be optional. **By convention, optional inputs must be defined by brackets in [function header](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Adding-a-new-Model#2-help-commands)**. 
 
 For example, `B1Map` and `Mask` are defined as optional inputs in the following snippet:
@@ -80,7 +80,7 @@ To trigger this functionality, function should be called as follows:
 ***
 
 ### Opt fields (Passing user options to Model_Fit function) 
-
+![](https://www.shareicon.net/data/128x128/2016/07/05/791538_button_512x512.png)
 > Field assignments of this `Opt` struct must be done within the scope of [`fit`](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Adding-a-new-Model#-method-2-fit) member function of the Model. 
 
 Including [`voxelwise`](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Adding-a-new-Model#-property-3-voxelwise) to this structure is suggested for better handling of input data and mask. 
@@ -111,7 +111,7 @@ You can add as many options as you want. These options can be used to choose the
 ***
 
 ### Handling qData and Mask
-
+![](http://www.cogniscient.in/wp-content/uploads/2017/03/container.png)
 > Vectorizing input data is a common choice among many fitting procedures. This section provides a codeframe to perform this operation consistently across different models.
 
 
@@ -168,7 +168,7 @@ end
 
 ***
 ### Actual Fit Process
-
+![](https://cdn.kastatic.org/genfiles/topic-icons/icons/arithmetic.png-af7472-128c.png)
 A generic template is not present for this section. 
 
 However some rules apply:  
@@ -179,7 +179,7 @@ However some rules apply:
 
 ***
 ### Restoring image from vector 
-
+![](http://icons.iconarchive.com/icons/iconsmind/outline/128/Restore-Window-icon.png)
 Simply use variables defined in [nomenclature of variables](https://github.com/neuropoly/qMRLab/wiki/Guideline%3A-Framework-Suggestion-for-Models_Functions/_edit#nomenclature-of-variables) as followed: 
 
 > **Template:**
