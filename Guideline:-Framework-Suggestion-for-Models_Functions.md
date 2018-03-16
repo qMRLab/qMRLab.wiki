@@ -1,23 +1,40 @@
-### Defining a function, which is to be called by `model::fit` method for fitting data
+### Nomenclature of variables 
+
+1. **qData**: Quantitative raw data. <br>
+1. **qDim**: Dimension at which quantitative parameters vary. <br>
+1. **vDim**: Volumetric dimension. 
+1. **nvDim**: Number of volumetric dimensions. 
+1. **qMeta**: Meta-information of dimensions for qData. (Struct with following fields)
+* **qMeta.datDim**:  Contains the shape of qData. 
+* **qMeta.numVox**:  Total number of voxels in vDim. 
+* **qMeta.numQnt**:  Length of quantitative dimension. 
+6. **xData**: Independent variable(s) of the fit function. Length of this vector usually equals qMeta.numQnt.
+7. **yData**: Dependent variable of the fit function. This is the vectorized form of qData. 
+8. **yDat**:  All qDim members of one vDim voxel (out of qMeta.numVox voxels).
+
+> Generally, qData dimensionality respects one of the following:
+
+* qData might be a 3D volume (vDim=3) with an additional dimension of varying quantitative parameters (qDim = 1). 
+
+* qData might be a 2D slice (vDim = 2) with an additional dimension of varying quantitative parameters (qDim = 1). 
+
+* qData might be a point (vDim = 1) with an additional dimension of varying quantitative parameters (qDim = 1). 
+
+
+***
+
+### Defining a function to be called by `model::fit` method for fitting qData
 
 > **Template:**
 
-`function [outputArguments] = fit_function_name(qData,qInput1, qInput2, qInputN ..., Opt, varargin)`
+`function [outputArguments] = fit_function_name(qData,xData, qInput1, qInput2 ..., Opt, varargin)`
 
 > **Example:**
 
 `function [T2, M0] = fit_T2meSE_monoexp(qData, EchoTimes, Opt , varargin)`
 
-```
-yData
-xData
-% datDim = [vDim X vDim X vDim] X [qDim] 
-qMeta.datDim 
-qMeta.numVox
-qMeta.numQnt
-```
 
-New sanityCheck will raise error if length of xData is inconsistent with qDim 
+Consistency between these variables is controlled by `sanityCheck` method described in `AbstractModel`. However, this consistency should also be present in functions defined under [`Model_Functions`](https://github.com/neuropoly/qMRLab/tree/master/Models_Functions) folder. 
 
 ***
 
@@ -97,15 +114,8 @@ You can add as many options as you want. These options can be used to choose the
 
 > Vectorizing input data is a common choice among many fitting procedures. This section provides a codeframe to perform this operation consistently across different models.
 
-Generally, quantitative data (`qData`) dimensionality respects one of the following:  
 
-* qData might be a 3D volume (vDim) with an additional dimension of varying quantitative parameters (qDim). 
-
-* qData might be a 2D slice (vDim) with an additional dimension of varying quantitative parameters (qDim). 
-
-* qData might be a point (vDim) with an additional dimension of varying quantitative parameters (qDim). 
-
-> **Following codeblock** checks `qData` to determine which (above) case is applicable for the provided `qData` and fills out a structure of `qMeta` that contains information about its dimension:
+**Following codeblock** checks `qData` to determine which (above) case is applicable for the provided `qData` and fills out a structure of `qMeta` that contains information about its dimension:
 
 ```
 % Data and Mask dimension standardization block 
@@ -140,7 +150,7 @@ elseif ndims(qData) == 2 % Single voxel fit (ROA)
 end
 ```
 
-> **Next step** is to vectorize input volume (qDim should not be included into vectorization), which can be simply performed by:
+**Next step** is to vectorize input volume (qDim should not be included into vectorization), which can be simply performed by:
 
 ```
 yData = reshape(qData,[qMeta.numVox qMeta.numQnt]);
@@ -155,3 +165,30 @@ end
 
 end
 ```
+
+***
+### Actual Fit Process
+
+A generic template is not present for this section. 
+
+However some rules apply:  
+
+* Do not re-define variables that serve the same purpose with those defined in [nomenclature](https://github.com/neuropoly/qMRLab/wiki/Guideline%3A-Framework-Suggestion-for-Models_Functions/_edit#nomenclature-of-variables).
+* We highly encourage developers to write concise scripts by defining subfunctions in the body of the same script file to avoid unnecessary repetitions.
+* Please insert comments for the lines those call on semantic knowledge for accurate comprehension. 
+
+***
+### Restoring image from vector 
+
+Simply use variables defined in [nomenclature of variables](https://github.com/neuropoly/qMRLab/wiki/Guideline%3A-Framework-Suggestion-for-Models_Functions/_edit#nomenclature-of-variables) as followed: 
+
+> **Template:**
+
+outMap = double(reshape(outVec,qMeta.datDim(1:qMeta.nvDim)));
+
+> **Example:**
+
+M0 = double(reshape(t2map(:,1),qMeta.datDim(1:qMeta.nvDim)));
+T2 = double(reshape(t2map(:,2),qMeta.datDim(1:qMeta.nvDim)));
+
+
