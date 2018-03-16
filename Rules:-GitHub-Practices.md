@@ -1,3 +1,4 @@
+![](https://pbs.twimg.com/profile_images/378800000561692042/a26a14bdfa11b045632e66b05369bc48.png)
 # [Semantic versionning](http://semver.org/). 
 * 2.0.1 --> bug fix 
 * 2.1.0 --> new features
