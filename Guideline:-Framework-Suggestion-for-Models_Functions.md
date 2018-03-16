@@ -184,11 +184,11 @@ Simply use variables defined in [nomenclature of variables](https://github.com/n
 
 > **Template:**
 
-outMap = double(reshape(outVec,qMeta.datDim(1:qMeta.nvDim)));
+`outMap = double(reshape(outVec,qMeta.datDim(1:qMeta.nvDim)));`
 
 > **Example:**
-
+```
 M0 = double(reshape(t2map(:,1),qMeta.datDim(1:qMeta.nvDim)));
 T2 = double(reshape(t2map(:,2),qMeta.datDim(1:qMeta.nvDim)));
-
+```
 
