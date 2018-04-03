@@ -1,6 +1,6 @@
 ![](https://image.flaticon.com/icons/png/128/69/69045.png)
 ### Welcome to the developers page for qMRLab
-Thank you for considering to contribute to the standardization of quantiative Magnetic Resonance Imaging! 
+Thank you for considering to contribute to the standardization of quantitative Magnetic Resonance Imaging! 
 
 ***
 ![](https://user-images.githubusercontent.com/25881789/29105019-01325984-7c98-11e7-9d23-1fb94c23339d.png)
