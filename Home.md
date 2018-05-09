@@ -1,4 +1,4 @@
-![](https://image.flaticon.com/icons/png/128/69/69045.png)
+![](https://image.flaticon.com/icons/png/128/69/69045.png =250x)
 ### Welcome to the developers page for qMRLab
 Thank you for considering to contribute to the standardization of quantitative Magnetic Resonance Imaging! 
 
