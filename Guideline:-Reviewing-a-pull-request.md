@@ -38,7 +38,7 @@ For step 7 ("Test new features or bug fix"), a good practice would be to [set br
    *  Can you pan out of the image?
    *  Can you view the histogram of the data?
    *  Can you change the color map?
-   *  Can you fit dataset (Fit data)? (took too long)
+   *  Can you fit dataset (Fit data)?
    *  Can you save/load the results?
    *  Can you open the options panel?
    *  Can you change option parameters?
