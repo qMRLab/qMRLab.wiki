@@ -26,7 +26,7 @@ For step 7 ("Test new features or bug fix"), a good practice would be to [set br
    * Fix appropriately if so.
 
 7. Test new features or bug fix
-   * If not implemented/resolved adequately, solve it or inform the developper by requesting changes in your review.
+   * If not implemented/resolved adequately, solve it or inform the developer by requesting changes in your review.
    * Preferably, set breakpoints in the locations that the code was changed and follow allong line by line to see if the code behaves as intended.
 
 8. Manual GUI tests (general)
