@@ -15,7 +15,7 @@
 ## **i) Working on MATLAB GUI .fig files**
 Because MATLAB's GUI files are compiled, changing the same *.fig file in separate branches will result in one overwriting the changes of the other when they get merged to master.
 
-If you wish to modify a .fig file in your branch, please verify in issue [#258[(https://github.com/neuropoly/qMRLab/issues/258) that there is not already a hold on it, then post a comment requesting a hold by listing which files and on which branch.
+If you wish to modify a .fig file in your branch, please verify in issue [#258](https://github.com/neuropoly/qMRLab/issues/258) that there is not already a hold on it, then post a comment requesting a hold by listing which files and on which branch.
 
 If there is a hold listed for a specific file, **do not** branch off of a branch that has a hold on a *.fig file to add changes to it, as if person who put a hold on it isn't finished, the situation above still takes place. Users who do this will be asked to re-do their changes from scratch to the *.fig file after the branch that had dibs on it first is merged to master.
 
