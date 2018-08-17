@@ -309,7 +309,8 @@ Please test if `new_model_name_batch.m ` works without any problems.
 
 Please start qMRLab GUI and test if the new model works without any problems. 
 
-### 9) Make sure that you saved a .qmrlab.mat object via obj.saveObj method under /qMRLab/Test/MoxUnitCompatible/static_savedModelsforRetrocompatibility. Ensure that all quckMoxTests are passing. 
+### 9) Save static object
+Save new_model_name.qmrlab.mat object via obj.saveObj method under /qMRLab/Test/MoxUnitCompatible/static_savedModelsforRetrocompatibility. Ensure that all quckMoxTests are passing. 
 
 ### 10) Final step: Let us know! 
 ![](https://cdn4.iconfinder.com/data/icons/user-management-soft/512/speaker_volume_communication_megaphone_announce_announcement_loudspeaker-128.png)
