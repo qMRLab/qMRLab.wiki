@@ -82,7 +82,10 @@ end
 
 ### 4) Set Properties
 ![](https://image.flaticon.com/icons/png/128/53/53487.png)
+
 > This section will walk you through the necessary steps for bringing an essential functionality to your new model as a qMRLab component. 
+
+Before start reading this part, you can see the summary of [properties that are going to affect GUI layout and behavior](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Summary-of-Model-Properties).
 
 #### >> Property 1: `MRIinputs`
 
