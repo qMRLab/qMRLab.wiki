@@ -100,7 +100,7 @@ end
 
 #### >> Property 2: `xnames`
 
-> `xnames` is a 1XN cell array for N independent variable fields.
+> `xnames` is a 1XN cell array for N independent variable (fitted parameters) fields.
 
 > #### Template:
 `xnames = {'xField_1', 'xField2', 'xFieldN'};`
@@ -109,10 +109,6 @@ end
 
 > #### Example:
 `xnames = {‘T1’, ‘M0’} ; ` 
-
-**Note:** This property has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, please set `xnames` empty as follows: 
-
-`xnames = {} ; ` 
 
 #### >> Property 3: `voxelwise`
 
