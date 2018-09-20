@@ -80,12 +80,18 @@ properties (Hidden=true)
 end
 ```
 
+_There may be exceptional cases, where you want to use a portion of the data to accelerate unit tests._ We faced this issue for `qsm_sb`, which is not a voxelwise model, but computationally intensive. Remote CI machine could not run the test for the whole volume due to memory overflow. To overcome this: 
+
+`onlineData_url = getLink;` 
+
+where `getLink` is a function under ~/QSM (at least for now), that outputs the OSF link with respect to the `ISTRAVIS` environmental variable. You can find subvolume data under [`PartialDatasets`](https://osf.io/549ke/) folder on OSF. 
+
 ### 4) Set Properties
 ![](https://image.flaticon.com/icons/png/128/53/53487.png)
 
 > This section will walk you through the necessary steps for bringing an essential functionality to your new model as a qMRLab component. 
 
-Before start reading this part, you can see the summary of [properties that are going to affect GUI layout and behavior](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Summary-of-Model-Properties).
+Before start reading this part, you can see the summary of [properties that are going to determine GUI layout.](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Summary-of-Model-Properties).
 
 #### >> Property 1: `MRIinputs`
 
@@ -99,7 +105,17 @@ Before start reading this part, you can see the summary of [properties that are 
 > #### Example:
 `MRIinputs = {'VFAData','B1map','Mask'};`
  
-**Upcoming feature** Optional inputs.  
+Input is regarded optional if you add it to the header in parentheses, e.g.:
+```
+% qsm_sb :  Fast reconstruction quantitative susceptibility maps with total
+% variation penalty and automatic regularization parameter selection.
+%
+% Inputs:
+%   PhaseGRE    3D GRE acquisition. << Wrapped phase image. >>
+%   (MagnGRE)   3D GRE acquisition. << Magnitude part of the image. >>
+%   Mask        Brain extraction mask.
+```
+MagnGRE in this case is an optional input. GUI wont complain about missing data for MagnGRE. 
 
 #### >> Property 2: `xnames`
 
