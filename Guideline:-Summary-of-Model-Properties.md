@@ -1,4 +1,4 @@
-Below is the JSON-like formatted list of model properties that are going to affect GUI layout and behavior. 
+Below is the JSON-like formatted list of model properties that are going to affect GUI layout. 
 
 ```
   "GUI related Props": {
