@@ -260,7 +260,7 @@ By default, qMRLab models call `button2opts` function during instance constructi
 
 > `fit` member function in a qMRLab model class definition is responsible for parsing necessary object properties and passing them into an external model function, which is located at `qMRLab/Models_Functions/new_modelFolder/new_model_fit_function.m/`. 
 
-Each method may require an exclusive set of operations to shape data stored in the object before passing them into external `new_model_fit_function`. However, function is always designed as `FitResult = fit(obj,data)` for all Models: 
+Each method **may** require peculiar operations to curate the data stored in the object before passing them into external `new_model_fit_function`. However, function is always designed as `FitResult = fit(obj,data)` for all Models: 
 
 > #### Template:
 ```
@@ -286,33 +286,45 @@ end
 
 As can be seen from the above example, `FitResults` struct will be loaded with multiple fields. Please refer [here](https://github.com/neuropoly/qMRLab/wiki/Guideline%3A-Adding-a-new-Model/_edit#-property-2-xnames) for the definition of those independent variable field names (`xnames`) as an object property.  
 
+_A model may have a long list of options to be set through GUI._ If this is the case, you can add `GetFitOpt` method to the class for conciseness. Please see an example [here](). 
+
 #### >> Method 3: `equation`
 
-**Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
+**Note:** This member function is optional.
 
 #### >> Method 4: `plotModel`
 
-**Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
+**Note:** This member function is optional.
 
 #### >> Method 5: `Sim_Single_Voxel_Curve`
 
-**Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
+**Note:** This member function is optional.
 
 #### >> Method 6: `Sim_Sensitivity_Analysis`
 
-**Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
+**Note:** This member function is optional.
 
 #### >> Method 7: `Sim_Multi_Voxel_Distribution`
 
-**Note:** This member function has voxel-wise fitting state dependency. If the new method you are about to add does not undertake voxel-wise fitting, you can skip this definition. 
+**Note:** This member function is optional.
+
+#### >> Method 7: `UpdateFields`
+
+Please refer [here]() .... 
 
 ### 6) Add `Model_Function`
+
+**Note:** This operation is optional. 
+
 ![](https://static1.squarespace.com/static/598b1ad0a803bb87a907fe22/t/59ae50deccc5c59341853ada/1505403427568/spine-specific-integrative-approach.png)
-> qMRLab prefers storing fitting functions (and other complex functions) separate from class definitions. These functions are placed at `qMRLab/Models_functions/` and called by respective `fit` (or other) member functions.
+> Generally, qMRLab prefers storing fitting functions (and other complex functions) separate from class definitions. These functions are placed at `qMRLab/Models_functions/` and called by respective `fit` (or other) member functions.
 
 Please create a folder as `qMRLab/Models_functions/new_model_folder` and place your functions there. Please read [detailed documentation regarding this step](https://github.com/neuropoly/qMRLab/wiki/Guideline:-Framework-Suggestion-for-Models_Functions).
 
+**Note:** Keep in mind that parameters are not passed by reference, but passed as value to the functions located at /Model_functions folder. If the new method is going to pass large amount of data back and forth, this may lead to computational overhead.  
+
 ### 7) Control Batch Generation
+
 ![](https://cdn1.iconfinder.com/data/icons/feather-2/24/check-square-128.png)
 
 > If all property/method definitions are made correctly and OSF link is defined, `qMRGenBatch(new_model_name)` should download sample data and create a `new_model_name_batch.m` under `new_model_name_demo` folder. 
