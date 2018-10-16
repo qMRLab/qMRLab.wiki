@@ -13,7 +13,7 @@ For step 7 ("Test new features or bug fix"), a good practice would be to [set br
 2. Travis tests pass?
    * If not, resolves bugs/issues that caused the fail.
 
-3. (Optional) Run all MOxUnite tests in MATLAB
+3. (Optional) Run all MOxUnit tests in MATLAB
 
 4. Coveralls.io condition pass?
    * Fails if coverage drops by more than 1%
