@@ -8,3 +8,6 @@ if prefix "Model.Sim_*" and exist file "Sim_*_GUI.m" --> it creates a button in 
   * Call Model method `Model.UpdateFields` 
 * if `Model.VoxelWise=1`: FitData will provide 1D data (1 voxel) to `Model.fit``
   otherwise, it will provide 4D data.
+
+## Adding buttons to the GUI panels
+* By default, the 3 secondary GUIs (`src/Addons/SingleVoxel/Sim_Single_Voxel_Curve_GUI.m`, `src/Addons/SimVary/Sim_Sensitivity_Analysis_GUI.m` and `src/Addons/SimRnd/Sim_Multi_Voxel_Distribution_GUI.m`) first check the buttons that are specified in the models properties `Model.Sim_Single_Voxel_Curve_buttons`
