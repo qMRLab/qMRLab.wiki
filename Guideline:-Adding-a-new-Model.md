@@ -17,7 +17,11 @@
 ![](http://www.advancedqtp.com/DemoMTW/img/gen/oop.png)
 > If you are not familiar with classes and objects on Matlab/Octave, [this quick read](https://www.mathworks.com/help/matlab/matlab_oop/classes-in-the-matlab-language.html) can be fairly helpful. 
 
-### 1) Inherit from the superclass
+***
+
+<details><summary> <b>1) Inherit from the superclass</b> </font> </summary>
+<p>
+
 ![](http://help.pragmaticworks.com/docxpress/lib/DOCxLAIcon.png)
 > An abstract class has been defined to ensure that common attributes such as qMRLab version and the name of the respective model, and common functions such as save/load object and controller functions are consistently present in all models. Therefore, all class definitions begin with: 
 
@@ -27,7 +31,14 @@
 > #### Example:
 `classdef vfa_t1 < AbstractModel`
 
-### 2) Help Commands (a.k.a. Function Headers)
+</p>
+</details>
+
+*** 
+
+<details><summary> <b>2) Help Commands (a.k.a. Function Headers)</b> </font> </summary>
+<p>
+
 ![](http://www.iconninja.com/files/162/237/158/app-help-icon.png)
 > Keeping first block of comments of class definition scripts concise and organized is really important to help qMRLab’s documentation pipeline generate useful documentation. Please copy paste this template to the second line of your script and do not forget to modify it after having all information in hand: 
 
@@ -65,8 +76,14 @@
 % Please cite the following if you use this module: <br>
 % reference_to_the_paper  <br>
 ```
+</p>
+</details>
 
-### 3) Link to the sample data
+***
+
+<details><summary> <b>3) Link to the sample data</b> </font> </summary>
+<p>
+
 ![](https://static1.squarespace.com/static/53beb587e4b06a18346bdda0/t/596cdabfcd39c35d82bc5098/1515769415353/connection%3A+link+to+EHR+Data+Conversion)
 
 **Important:** Please visit Rules: Naming Conventions/Sample Data first. Following these simple rules for naming of the sample data warrants functionality for automatic generation of the batch examples, documentation and continuous integration. 
@@ -85,8 +102,14 @@ _There may be exceptional cases, where you want to use a portion of the data to 
 `onlineData_url = getLink;` 
 
 where `getLink` is a function under ~/QSM (at least for now), that outputs the OSF link with respect to the `ISTRAVIS` environmental variable. You can find subvolume data under [`PartialDatasets`](https://osf.io/549ke/) folder on OSF. 
+</p>
+</details>
 
-### 4) Set Properties
+***
+
+<details><summary> <b>4) Set properties</b> </font> </summary>
+<p>
+
 ![](https://image.flaticon.com/icons/png/128/53/53487.png)
 
 > This section will walk you through the necessary steps for bringing an essential functionality to your new model as a qMRLab component. 
@@ -241,7 +264,15 @@ Sim_Single_Voxel_Curve_buttons = {'SNR',50};
 Sim_Optimize_Protocol_buttons = {'# of volumes',5,'Population size',100,'# of migrations',100};
 
 ```
-### 5) Set Member Functions (Methods)
+
+</p>
+</details>
+
+***
+
+<details><summary> <b>5) Set member functions (methods)</b> </font> </summary>
+<p>
+
 ![](https://findicons.com/files/icons/2338/reflection/128/gear.png)
 #### >> Method 1: `Constructor`
 
@@ -312,7 +343,14 @@ _A model may have a long list of options to be set through GUI._ If this is the 
 
 Please refer [here]() .... 
 
-### 6) Add `Model_Function`
+</p>
+</details>
+
+***
+
+<details><summary> <b>6) Add Model_Function</b> </font> </summary>
+<p>
+
 
 **Note:** This operation is optional. 
 
@@ -323,7 +361,13 @@ Please create a folder as `qMRLab/Models_functions/new_model_folder` and place y
 
 **Note:** Keep in mind that parameters are not passed by reference, but passed as value to the functions located at /Model_functions folder. If the new method is going to pass large amount of data back and forth, this may lead to computational overhead.  
 
-### 7) Control Batch Generation
+</p>
+</details>
+
+***
+
+<details><summary> <b>7) Control batch generation</b> </font> </summary>
+<p>
 
 ![](https://cdn1.iconfinder.com/data/icons/feather-2/24/check-square-128.png)
 
@@ -331,15 +375,35 @@ Please create a folder as `qMRLab/Models_functions/new_model_folder` and place y
 
 Please test if `new_model_name_batch.m ` works without any problems. 
 
-### 8) Control GUI
+</p>
+</details>
+
+***
+
+<details><summary> <b>8) Control GUI</b> </font> </summary>
+<p>
+
 ![](https://static1.squarespace.com/static/58ff800159cc68ed0998d8f7/t/596429cb1e5b6c5f1f4072b9/1499736528338/)
 
 Please start qMRLab GUI and test if the new model works without any problems. 
 
-### 9) Save static object
-Save new_model_name.qmrlab.mat object via obj.saveObj method under /qMRLab/Test/MoxUnitCompatible/static_savedModelsforRetrocompatibility. Ensure that all quckMoxTests are passing. 
+</p>
+</details>
 
-### 10) Final step: Let us know! 
+***
+
+<details><summary> <b>9) Save static object</b> </font> </summary>
+<p>
+Save new_model_name.qmrlab.mat object via obj.saveObj method under /qMRLab/Test/MoxUnitCompatible/static_savedModelsforRetrocompatibility. Ensure that all quckMoxTests are passing. 
+</p>
+</details>
+
+***
+
+<details><summary> <b>10) Final step: Let us know! </b> </font> </summary>
+<p>
 ![](https://cdn4.iconfinder.com/data/icons/user-management-soft/512/speaker_volume_communication_megaphone_announce_announcement_loudspeaker-128.png)
 
 Please create an issue and let qMRLab dev team know that a new model is ready to use. Our team will revise your new addition and merge your branch. 
+</p>
+</details>
