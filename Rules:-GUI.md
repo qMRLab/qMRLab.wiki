@@ -61,8 +61,10 @@ Dynamic panels, on the other hand, changes GUI components they contain depending
 
 Many of the dynamic behaviors are set seamlessly as long as you follow the [guidelines for adding a new model](https://github.com/qMRLab/qMRLab/wiki/Guideline:-Adding-a-new-Model).
 
-<details><summary> <b> In the mainGUI, there are two dynamic panels: </b> </font> </summary>
+<details><summary> <b> In the mainGUI, there are two dynamic panels. </b> </font> </summary>
 <p>
+
+*** 
 
 ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `Fit qMR Data panel` --> `Data panel` 
 
@@ -83,6 +85,8 @@ Following the [rules for defining `MRIinputs`](https://github.com/qMRLab/qMRLab/
 
 ```
 
+***
+
 ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `qMR Simulator panel`
 
 To understand if a simulation is associated with a given model, qMRLab looks at the prefix of the methods described for that model. The following condition must be fulfilled for a simulation button to appear in the `qMR Simulator panel`: 
@@ -99,8 +103,8 @@ A given model can describe methods for some, all or none of these simulations. N
 
 </p>
 </details>
-
-<details><summary> <b> In the optionsGUI, all panels are dynamic: </b> </font> </summary>
+<br>
+<details><summary> <b> In the optionsGUI, all panels are dynamic! </b> </font> </summary>
 <p>
 
 All the panels in the `optionsGUI` are dynamic but the `Save`, `Load`, `Default` and `Help` buttons located at the bottom of the `Options panel`. Therefore, `visible` attribute of the `Options panel` in the `optionsGUI` must be always set to `true`. 
@@ -116,6 +120,8 @@ All the panels in the `optionsGUI` are dynamic but the `Save`, `Load`, `Default`
 - `/src/Common/GUI/Custom_Options_GUI.m`
 - `/src/Common/tools/GenerateButtonsWithPanels.m`
 - `/src/Common/tools/genvarname_v2.m`
+
+***
 
 ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `Protocol panel`
 
@@ -139,17 +145,29 @@ If there is no `Prot` available for a given model, this panel will be empty (and
 
 ```
 
+***
+
 ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `Fitting panel`
 
 This panel is populated with respect to the definition of the [`equation method`](https://github.com/qMRLab/qMRLab/wiki/Guideline:-Adding-a-new-Model#-method-3-equation). This is commonly linked to the [`st`, `lb`, `ub` and `fx`](https://github.com/qMRLab/qMRLab/wiki/Guideline:-Adding-a-new-Model#-property-5-st-lb-ub-and-fx) properties.  
 
 If equation is available, this panel will show `st`, `lb`, `ub` and `fx`. 
 
+***
+
 ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `Options panel`
 
 If available, this panel contains model specific selections. Behavior of this panel is mainly governed by setting [buttons](https://github.com/qMRLab/qMRLab/wiki/Guideline:-Adding-a-new-Model#-property-6-buttons) property.
 
-![#1589F0](https://placehold.it/15/1589F0/000000?text=+) The `buttons` is defined as a cell array. It has a set of rules to determine the type of GUI element based on the key-value pairs in `buttons = {'key','value', 'key', 'value'...}`. Currently, there are five GUI elements made available for the options panel: 
+![#1589F0](https://placehold.it/15/1589F0/000000?text=+) The `buttons` is defined as a cell array:
+ 
+```
+buttons = {'key','value', 'key', 'value'...} 
+```
+#### [Currently, there are five GUI elements made available for the options panel:](https://github.com/qMRLab/qMRLab/wiki/Rules%3A-GUI/_edit#currently-there-are-five-gui-elements-made-available-for-the-options-panel)
+
+<details><summary> <b> Expand details  </b> </font> </summary>
+<p>
 
 ![#c5f015](https://placehold.it/15/c5f015/000000?text=+) __Checkbox__  
 
@@ -221,7 +239,13 @@ where, `'PANEL'` is a fixed designation to start a sub-panel description, 'Panel
 
 ```
 
-##### [Accessing values set by user in the `Options Panel`](https://github.com/qMRLab/qMRLab/wiki/Rules%3A-GUI/_edit#accessing-values-set-by-user-in-the-options-panel)
+</p>
+</details>
+
+#### [Accessing values set by user in the `Options Panel`](https://github.com/qMRLab/qMRLab/wiki/Rules%3A-GUI/_edit#accessing-values-set-by-user-in-the-options-panel)
+
+<details><summary> <b> Expand details </b> </font> </summary>
+<p>
 
 ![#1589F0](https://placehold.it/15/1589F0/000000?text=+) You need to create a method to collect all options under one struct, which is `FitOpt`. The method responsible for this operation is `GetFitOpt`: 
 
@@ -273,8 +297,13 @@ Options will be grabbed in FitOps by:
 FitOpts.bacon = obj.options.ClubSandwich_AddBacon;
 FitOpts.bread = obj.options.ClubSandwich_BreadType;
 ```
+</p>
+</details>
 
-##### [Customizing the behavior of GUI elements in `Options Panel`](https://github.com/qMRLab/qMRLab/wiki/Rules%3A-GUI/_edit#customizing-the-behavior-of-gui-elements-in-options-panel)
+#### [Customizing the behavior of GUI elements in `Options Panel`](https://github.com/qMRLab/qMRLab/wiki/Rules%3A-GUI/_edit#customizing-the-behavior-of-gui-elements-in-options-panel)
+
+<details><summary> <b> Expand details </b> </font> </summary>
+<p>
 
 ![#1589F0](https://placehold.it/15/1589F0/000000?text=+) So far we have created `buttons` and described a `GetFitOpt` method to assign values stored in `obj.buttons` to the `obj.options`. You may want to customize visual attributes of these buttons to create an intuitive `Options Panel`. For example, a sub-panel can be made visible only if a checkbox is checked. 
 
@@ -369,8 +398,13 @@ _`L1 Regularized` checkbox is going to determine if `L1 Panel` is going to be sh
  end
 
 ``` 
+</p>
+</details>
 
 #### [Adding tool-tips for the options panel](https://github.com/qMRLab/qMRLab/wiki/Rules%3A-GUI/_edit#adding-tool-tips-for-the-options-panel)
+
+<details><summary> <b> Expand details  </b> </font> </summary>
+<p>
 
 Tips will appear when a GUI element in the options panel is hovered to hint user which function it serves.
 
@@ -391,6 +425,8 @@ JSON-like formatted explanation:
 +      },
 
 ```
+</p>
+</details>
 
 </p>
 </details>
