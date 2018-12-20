@@ -271,8 +271,8 @@ This function can be used to link behavior of a target GUI element to a checkbox
 
 `obj = linkGUIState(obj, checkBoxName, targetObject, eventType, activeState, setVal)`
 
-* checkBoxName: Name of the checkbox element **as described in buttons (key)**.
-* targetObject: Name of the target GUI element **as described in buttons (key)**.
+* checkBoxName: Name of the checkbox element as described in buttons (key).
+* targetObject: Name of the target GUI element as described in buttons (key).
 * eventType:   
      - `enable_disable_button`: If target object is a button enables/disables w.r.t. checkbox state
      - `show_hide_button`: If target object is a button hides/displays w.r.t. checkbox state     
@@ -305,7 +305,7 @@ _`L1 Regularized` checkbox is going to determine if `L1 Panel` is going to be sh
 ![#c5f015](https://placehold.it/15/c5f015/000000?text=+) __getCheckBoxState__ (@AbstractModel)
 
 `state = getCheckBoxState(obj,checkBoxName)`
-* checkBoxName: Name of the checkbox element **as described in buttons (key)**.
+* checkBoxName: Name of the checkbox element as described in buttons (key).
 * state: `true` if the checkbox is checked, `false` otherwise. 
 
 ![#1589F0](https://placehold.it/15/1589F0/000000?text=+) Other useful functions to traffic a more customized behavior are listed below:  
@@ -313,19 +313,19 @@ _`L1 Regularized` checkbox is going to determine if `L1 Panel` is going to be sh
 ![#c5f015](https://placehold.it/15/c5f015/000000?text=+) __setPanelInvisible__ (@AbstractModel)
 
 `obj = setPanelInvisible(obj,panelName,state)`
-* panelName: Name of the panel **as described in buttons (Panel Name)**.
+* panelName: Name of the panel as described in buttons (Panel Name).
 * state: true (hide) false (show) 
 
 ![#c5f015](https://placehold.it/15/c5f015/000000?text=+) __setButtonDisabled__ (@AbstractModel)
 
 `obj = setButtonDisabled(obj,buttonName,state)`
-* buttonName: Name of the button **as described in buttons (key)**.
+* buttonName: Name of the button as described in buttons (key).
 * state: true (disable) false (enable) 
 
 ![#c5f015](https://placehold.it/15/c5f015/000000?text=+) __setButtonInvisible__ (@AbstractModel)
 
 `obj = setButtonInvisible(obj,buttonName,state)`
-* buttonName: Name of the button **as described in buttons (key)**.
+* buttonName: Name of the button as described in buttons (key).
 * state: true (hide) false (show) 
 
 ![#1589F0](https://placehold.it/15/1589F0/000000?text=+) After adding `UpdateModels` method to your class definition, do not forget to make a call to that in the constructor: 
