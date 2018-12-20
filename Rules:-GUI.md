@@ -1,8 +1,11 @@
 ![](http://www.pvhc.net/img104/uydmsetxnrfeyiqztzzy.png)
 
-## GUI Basics 
+<details><summary> <b>GUI Basics</b> </font> </summary>
+<p>
+
 
 qMRLab GUI has two windows: **The main window** and **the options window**. For clarity, these windows will be referred as **`mainGUI`** and **`optionsGUI`** in this documentation, respectively.  
+
 
 #### **The `mainGUI` is populated by:**
 
@@ -32,8 +35,12 @@ qMRLab GUI has two windows: **The main window** and **the options window**. For 
      - If available, contains sub-panels pertaining to the selected method. <br><br>
 
 ***
+</p>
+</details>
 
-## Governance of Dynamic Behavior 
+<details><summary> <b> Governance of dynamic behavior </b> </font> </summary>
+<p>
+
 ### Static Panels 
 
 Off all the panels, some are fixed and do not change any visible attributes depending on the selected method. These static panels are: 
@@ -51,7 +58,8 @@ Dynamic panels, on the other hand, changes GUI components they contain depending
 
 Many of the dynamic behaviors are set seamlessly as long as you follow the [guidelines for adding a new model](https://github.com/qMRLab/qMRLab/wiki/Guideline:-Adding-a-new-Model).
 
-#### In the `mainGUI`, there are two dynamic panels:
+<details><summary> <b> In the mainGUI, there are two dynamic panels: </b> </font> </summary>
+<p>
 
 ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `Fit qMR Data panel` --> `Data panel` 
 
@@ -85,8 +93,12 @@ Here, `xxx` stands for one of the following simulation types currently available
 - Optimize protocol 
 
 A given model can describe methods for some, all or none of these simulations. Note that there is an `*.m` and `*.fig` file associated with each of these simulation types. If you'd like to add a new type of simulation, you need to add `*.m` and `*.fig` under the `src/Addons/new_sim_folder/`.  
- 
-#### In the `optionsGUI`, all panels are dynamic:
+
+</p>
+</details>
+
+<details><summary> <b> In the optionsGUI, all panels are dynamic: </b> </font> </summary>
+<p>
 
 All the panels in the `optionsGUI` are dynamic but the `Save`, `Load`, `Default` and `Help` buttons located at the bottom of the `Options panel`. Therefore, `visible` attribute of the `Options panel` in the `optionsGUI` must be always set to `true`. 
 
@@ -377,7 +389,14 @@ JSON-like formatted explanation:
 
 ```
 
-#### Advanced explanation
+</p>
+</details>
+
+</p>
+</details>
+
+<details><summary> <b>Advanced explanation</b> </font> </summary>
+<p>
 
 Under the hood, qMRLab add/remove some joker prefixes to the **key** of GUI elements to make them invisible/visible or disabled/enabled.
 
@@ -406,7 +425,8 @@ To be explained.
 
 ***
 
-Below is the JSON-like formatted list of model properties that are going to affect GUI layout. 
+</p>
+</details>
 
 
 
