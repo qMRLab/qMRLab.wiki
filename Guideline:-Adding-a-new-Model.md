@@ -13,7 +13,7 @@ Thank you, you are amazing!
 To install, use git (because you are a developer):
 1. Open a terminal
 2. change directory to folder you want to install qMRLab
-`cd ~/code/`
+`cd ~/your_directory_of_choice/`
 2. clone qMRLab
 `git clone https://github.com/qMRLab/qMRLab.git`
 
