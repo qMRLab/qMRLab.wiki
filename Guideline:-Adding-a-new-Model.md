@@ -12,7 +12,7 @@ Thank you, you are amazing!
 
 **Important:** Please see [Rules: Naming conventions](https://github.com/neuropoly/qMRLab/wiki/Rules:-Naming-Conventions) for naming classes, functions, methods and variables. 
 
-> After ironing out kinks about naming and placement of the new model class definition (please update registration form if any changes have been made), you are set to start scripting. Please make sure that you are going to work on a new branch to add your new model, also see our [GitHub rules](https://github.com/neuropoly/qMRLab/wiki/Rules:-GitHub-Practices).
+> After ironing out kinks about naming and placement of the new model class definition, you are set to start scripting. Please make sure that you are going to work on a new branch to add your new model, also see our [GitHub rules](https://github.com/neuropoly/qMRLab/wiki/Rules:-GitHub-Practices).
 
 ## Class Definition
 ![](http://www.advancedqtp.com/DemoMTW/img/gen/oop.png)
