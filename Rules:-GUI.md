@@ -48,12 +48,10 @@ Off all the panels, some are fixed and do not change any visible attributes depe
 
 Dynamic panels, on the other hand, changes GUI components they contain depending on the selected method. For example, `Data panel` changes upon method selection from dropdown menu to load required and optional inputs. Note that not only the components they contain, but also their visual attributes (e.g. required data label is black and optional data label is light gray) are subjected to change.   
 
-#### Dynamic behavior: Generic 
 
 Many of the dynamic behaviors are set seamlessly as long as you follow the [guidelines for adding a new model](https://github.com/qMRLab/qMRLab/wiki/Guideline:-Adding-a-new-Model).
 
-
-##### In the `mainGUI`, there are two dynamic panels:
+#### In the `mainGUI`, there are two dynamic panels:
 
 ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `Fit qMR Data panel` --> `Data panel` 
 
@@ -88,7 +86,7 @@ Here, `xxx` stands for one of the following simulation types currently available
 
 A given model can describe methods for some, all or none of these simulations. Note that there is an `*.m` and `*.fig` file associated with each of these simulation types. If you'd like to add a new type of simulation, you need to add `*.m` and `*.fig` under the `src/Addons/new_sim_folder/`.  
  
-##### In the `optionsGUI`, all panels are dynamic:
+#### In the `optionsGUI`, all panels are dynamic:
 
 All the panels in the `optionsGUI` are dynamic but the `Save`, `Load`, `Default` and `Help` buttons located at the bottom of the `Options panel`. Therefore, `visible` attribute of the `Options panel` in the `optionsGUI` must be always set to `true`. 
 
@@ -208,7 +206,7 @@ where, `'PANEL'` is a fixed designation to start a sub-panel description, 'Panel
 
 ```
 
-##### Accessing values set by user in the `Options Panel`
+##### [Accessing values set by user in the `Options Panel`](https://github.com/qMRLab/qMRLab/wiki/Rules%3A-GUI/_edit#accessing-values-set-by-user-in-the-options-panel)
 
 ![#1589F0](https://placehold.it/15/1589F0/000000?text=+) You need to create a method to collect all options under one struct, which is `FitOpt`. The method responsible for this operation is `GetFitOpt`: 
 
@@ -261,7 +259,7 @@ FitOpts.bacon = obj.options.ClubSandwich_AddBacon;
 FitOpts.bread = obj.options.ClubSandwich_BreadType;
 ```
 
-##### Customizing the behavior of GUI elements in `Options Panel`
+##### [Customizing the behavior of GUI elements in `Options Panel`](https://github.com/qMRLab/qMRLab/wiki/Rules%3A-GUI/_edit#customizing-the-behavior-of-gui-elements-in-options-panel)
 
 ![#1589F0](https://placehold.it/15/1589F0/000000?text=+) So far we have created `buttons` and described a `GetFitOpt` method to assign values stored in `obj.buttons` to the `obj.options`. You may want to customize visual attributes of these buttons to create an intuitive `Options Panel`. For example, a sub-panel can be made visible only if a checkbox is checked. 
 
@@ -354,31 +352,13 @@ _`L1 Regularized` checkbox is going to determine if `L1 Panel` is going to be sh
 ``` 
 
 
-##### Advanced explanation
+#### Advanced explanation
 
 Under the hood, qMRLab add/remove some joker prefixes to the **key** of GUI elements to make them invisible/visible or disabled/enabled.
 
+To be explained. 
 
-
-
-
-##### Simulation components 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+## Ilana's description (to be edited.)
 
 * Model.buttons properties (cell array) are read in Custom_optionGUI:
   * `Custom_optionGUI` Calls `GenerateButtonsWithPanels` --> create buttons. See `help GenerateButtonsWithPanels`
