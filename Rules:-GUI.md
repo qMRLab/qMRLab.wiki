@@ -138,16 +138,16 @@ If available, this panel contains model specific selections. Behavior of this pa
 
 ![#1589F0](https://placehold.it/15/1589F0/000000?text=+) The `buttons` is defined as a cell array. It has a set of rules to determine the type of GUI element based on the key-value pairs in `buttons = {'key','value', 'key', 'value'...}`. Currently, there are five GUI elements made available for the options panel: 
 
-![#c5f015](https://placehold.it/15/c5f015/000000?text=+) Checkbox  
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) __Checkbox__  
 
 **key**: Free-form. White space is accepted.<br> 
 **value**: Logical (true/false | checked/unchecked by default). 
 
 > Example: 
 
-`buttons = {'Smoothing', true}` 
+`buttons = {'Smoothing Option', true}` 
 
-![#c5f015](https://placehold.it/15/c5f015/000000?text=+) Dropdown  
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) __Dropdown__  
 
 **key**: Free-form. White space is accepted.<br> 
 **value**: Cell-array to define dropdown elements. 
@@ -156,7 +156,7 @@ If available, this panel contains model specific selections. Behavior of this pa
 
 `buttons = {'Fruit selection',{'apple', 'orange', 'kiwi'}}` 
 
-![#c5f015](https://placehold.it/15/c5f015/000000?text=+) TextBox   
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) __TextBox__   
 
 **key**: Free-form. White space is accepted.<br> 
 **value**: Numeric.  
@@ -165,29 +165,28 @@ If available, this panel contains model specific selections. Behavior of this pa
 
 `buttons = {'Some constant', 5.234234 }`
 
-![#c5f015](https://placehold.it/15/c5f015/000000?text=+) Table 
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) __Table__ 
 
 **key**: Free-form. White space is accepted.<br>
 **value**: Numeric array. 
 
 > Example 
 
-`buttons = {'Spacing (x,y,z)', [1.4 1.4 2.8] }`
+`buttons = {'Padding Size', [1.4 1.4 2.8] }`
 
-![#c5f015](https://placehold.it/15/c5f015/000000?text=+) Push Button
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) __Push Button__
 
 This one is the trickiest, as there is a call back to be assigned to this GUI element. Add explanation here later. 
 
 *key*: 'pushbutton'. Fixed. 
 
-![#c5f015](https://placehold.it/15/c5f015/000000?text=+) Grouping GUI elements in a Panel
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) __Grouping GUI elements in a Panel__
 
 You may want to create sub-panels within the `Options panel` for grouping GUI elements described above. To achieve that, following format must be respected: 
 
 `{'PANEL','Panel Name', N,'label1','value1','label2','value2',...,'labelN','valueN'}`
 
 where, `'PANEL'` is a fixed designation to start a sub-panel description, 'Panel Name' is the name of the sub-panel and `N` is the number of GUI elements that are going to be scoped by the sub-panel. 
-
 
 ```diff
 + JSON-like formatted explanation:
@@ -209,14 +208,59 @@ where, `'PANEL'` is a fixed designation to start a sub-panel description, 'Panel
 
 ```
 
+##### Accessing values set by user in the `Options Panel`
 
+You need to create a method to collect all options under one struct, which is `FitOpt`. The method responsible for this operation is `GetFitOpt`: 
 
+```diff
++function FitOpt = GetFitOpt(obj)
 
++FitOpt = struct();
++% See examples above for each of these GUI elements 
 
++FitOpt.smooth = obj.options.SmoothingOption;
++FitOpt.fruit = obj.options.FruitSelection;
++FitOpt.const = obj.options.SomeConstant; 
++FitOpt.szpad = obj.options.PaddingSize; 
 
++end
+```
 
+As you might have noticed, `buttons` we described appeared under `obj.options`. Besides, white spaces are removed. This is achieved by call to the `buttons2opts` function in the constructor. If a model has `buttons` described in the class description, this operation **MUST** be done in construction: 
 
+```diff
++ classdef my_model < AbstractModel
 
++ methods 
+
++ function obj = my_model
+
++ % Convert buttons to options 
++ obj.options = button2opts(obj.buttons)
+
++ end
++ end
+
+``` 
+
+![#1589F0](https://placehold.it/15/1589F0/000000?text=+) If a sub-panel definition is made in `buttons`, then access to the option will respect the following format: 
+
+`obj.options.PanelName_ComponentName`
+
+> Example 
+
+For the following panel:
+
+`{'PANEL','Club Sandwich',2,'Add Bacon',true,'Bread Type',{'White','Full-grain','Wheat'}}`
+
+Options will be grabbed in FitOps by: 
+
+```
+FitOpts.bacon = obj.options.ClubSandwich_AddBacon;
+FitOpts.bread = obj.options.ClubSandwich_BreadType;
+```
+
+![#1589F0](https://placehold.it/15/1589F0/000000?text=+) 
 
 
 
