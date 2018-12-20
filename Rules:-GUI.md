@@ -210,7 +210,7 @@ where, `'PANEL'` is a fixed designation to start a sub-panel description, 'Panel
 
 ##### Accessing values set by user in the `Options Panel`
 
-You need to create a method to collect all options under one struct, which is `FitOpt`. The method responsible for this operation is `GetFitOpt`: 
+![#1589F0](https://placehold.it/15/1589F0/000000?text=+) You need to create a method to collect all options under one struct, which is `FitOpt`. The method responsible for this operation is `GetFitOpt`: 
 
 ```diff
 +function FitOpt = GetFitOpt(obj)
@@ -226,20 +226,21 @@ You need to create a method to collect all options under one struct, which is `F
 +end
 ```
 
-As you might have noticed, `buttons` we described appeared under `obj.options`. Besides, white spaces are removed. This is achieved by call to the `buttons2opts` function in the constructor. If a model has `buttons` described in the class description, this operation **MUST** be done in construction: 
+![#1589F0](https://placehold.it/15/1589F0/000000?text=+) As you might have noticed, `buttons` we described appeared under `obj.options`. Besides, white spaces are removed. This is achieved by call to the `buttons2opts` function in the constructor. If a model has `buttons` described in the class description, this operation **MUST** be done in construction: 
 
 ```diff
-+ classdef my_model < AbstractModel
+ classdef my_model < AbstractModel
 
-+ methods 
+ methods 
 
-+ function obj = my_model
+ function obj = my_model
 
 + % Convert buttons to options 
 + obj.options = button2opts(obj.buttons)
 
-+ end
-+ end
+ end
+
+ end
 
 ``` 
 
@@ -260,12 +261,104 @@ FitOpts.bacon = obj.options.ClubSandwich_AddBacon;
 FitOpts.bread = obj.options.ClubSandwich_BreadType;
 ```
 
-![#1589F0](https://placehold.it/15/1589F0/000000?text=+) 
+##### Customizing the behavior of GUI elements in `Options Panel`
+
+![#1589F0](https://placehold.it/15/1589F0/000000?text=+) So far we have created `buttons` and described a `GetFitOpt` method to assign values stored in `obj.buttons` to the `obj.options`. You may want to customize visual attributes of these buttons to create an intuitive `Options Panel`. For example, a sub-panel can be made visible only if a checkbox is checked. 
+
+To achieve this, you need to create a public method named `UpdateFields`in the class definition. In this function, you will make use of some functions to traffic GUI states of elements.
+
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) __linkGUIState__ (@AbstractModel)
+
+This function can be used to link behavior of a target GUI element to a checkbox state.
+
+`obj = linkGUIState(obj, checkBoxName, targetObject, eventType, activeState, setVal)`
+
+* checkBoxName: Name of the checkbox element **as described in buttons (key)**.
+* targetObject: Name of the target GUI element **as described in buttons (key)**.
+* eventType:   
+     - `enable_disable_button`: If target object is a button enables/disables w.r.t. checkbox state
+     - `show_hide_button`: If target object is a button hides/displays w.r.t. checkbox state     
+     - `show_hide_panel`: If target object is a panel, hides/displays w.r.t. checkbox state <br>
+* activeState:
+     - `'active_0'`: disable/hide targetObject on checking the checkbox 
+     - `'active_1'`: enable/show targetObject on checking the checkbox <br>
+* setVal (optional): Assign GUI element with a desired value before disabling it. 
+
+> Examples: 
+
+`obj = linkGUIState(obj, 'Sharp Filtering', 'Sharp Mode', 'show_hide_button', 'active_1');`
+
+_ `Sharp Filtering` checkbox will determine if `Sharp Mode` dropdown menu is going to be shown or hidden._
+
+ `obj = linkGUIState(obj, 'Split-Bregman', 'L1 Regularized', 'enable_disable_button', 'active_0', true);`
+
+_`split-Bregman` checkbox will determine if `L1 Regularized` checkbox is going to be enabled or disabled. If it is disabled, `L1 Regularized` checkbox will be checked before being disabled._
+
+`obj = linkGUIState(obj, 'L1 Regularized', 'L1 Panel', 'show_hide_panel', 'active_1');`
+
+_`L1 Regularized` checkbox is going to determine if `L1 Panel` is going to be shown or hidden._ 
+
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) Note that ordering of the `linkGUIState` calls affects the overall behavior if some linked GUI elements are intersecting (creates a behavior chain). To prevent undesired behavior, you can link GUI states under conditions using `getCheckBoxState` function:
+
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) __getCheckBoxState
+
+`state = getCheckBoxState(obj,checkBoxName)`
+
+* checkBoxName: Name of the checkbox element **as described in buttons (key)**.
+* state: `true` if the checkbox is checked, `false` otherwise. 
+
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) Other useful functions to traffic a more customized behavior are listed below:  
+
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) __setPanelInvisible__
+`obj = setPanelInvisible(obj,panelName,state)`
+* panelName: Name of the panel **as described in buttons (Panel Name)**.
+* state: true (hide) false (show) 
+
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) __setButtonDisabled__
+* `obj = setButtonDisabled(obj,buttonName,state)`
+* buttonName: Name of the button **as described in buttons (key)**.
+* state: true (disable) false (enable) 
+
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) __setButtonInvisible__
+* `obj = setButtonInvisible(obj,buttonName,state)`
+* buttonName: Name of the button **as described in buttons (key)**.
+* state: true (hide) false (show) 
+
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) After adding `UpdateModels` method to your class definition, do not forget to make a call to that in the constructor: 
+
+```diff
+ classdef my_model < AbstractModel
+
+ methods 
+
+ function obj = my_model
+
+ % Convert buttons to options 
+ obj.options = button2opts(obj.buttons)
+
++ % UpdateFields to take GUI interactions take their effect on opening
++ obj = UpdateFields(obj);
+
+ end
+
++ function obj = UpdateFields(obj)
+
+% Use linkGUIstate, getCheckBoxState, setButtonInvisible, setPanelInvisible, setButtonDisabled
+% here to create a desired interaction between GUI elements residing at the Options Panel. 
+
++end
+ end
+
+``` 
+
+
+##### Advanced explanation
+
+Under the hood, qMRLab add/remove some joker prefixes to the **key** of GUI elements to make them invisible/visible or disabled/enabled.
 
 
 
 
-#### Customizing the behavior of dynamic panels 
 
 ##### Simulation components 
 
