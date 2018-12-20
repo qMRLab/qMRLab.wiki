@@ -8,7 +8,7 @@ Thank you, you are amazing!
 
 ***
 
-# Installing qMRLab as a developer
+### Installing qMRLab as a developer
 
 To install, use git (because you are a developer):
 1. Open a terminal
@@ -26,7 +26,7 @@ GitKraken: https://www.gitkraken.com/
 
 ***
 
-## Start Adding a new Model to qMRLab
+# Start Adding a new Model to qMRLab
 
 **Important:** Please see [Rules: Naming conventions](https://github.com/neuropoly/qMRLab/wiki/Rules:-Naming-Conventions) for naming classes, functions, methods and variables. 
 
