@@ -20,15 +20,15 @@ qMRLab GUI has two windows: **The main window** and **the options window**. For 
      - **`Data panel`** (loader)
      - **`Fit Results panel`** (viewer)
 
-#### **The `optionsGUI` is (`<uipanel29>`) populated by:**
+#### **The `optionsGUI` is populated by:**
 
-- **`Protocol panel` (`<<ProtEditPanel>>`)**
+- **`Protocol panel`**
      - If available, contains sub-panels pertaining to the selected method. <br><br>
 
-- **`Options panel` (`<<OptionsPanel>>`)**
+- **`Options panel`**
      - If available, contains sub-panels pertaining to the selected method. <br><br>
 
-- **`Fitting panel` (`<<FitOptEditPanel>>`)**
+- **`Fitting panel`**
      - If available, contains sub-panels pertaining to the selected method. <br><br>
 
 ***
@@ -44,22 +44,37 @@ Off all the panels, some are fixed and do not change any visible attributes depe
      - **`Open Options Panel`** (button)
      - **`Fit Results panel`**<br><br>
 
-- **`optionsGUI`**
-     - All panels in the `optionsGUI` are dynamic but the `Save`, `Load`, `Default` and `Help` buttons located at the bottom of the `Options panel`. Therefore, `visible` attribute of the `Options panel` in the `optionsGUI` must be always set to `true`. 
-
 ### Dynamic panels 
+
 Dynamic panels, on the other hand, changes GUI components they contain depending on the selected method. For example, `Data panel` changes upon method selection from dropdown menu to load required and optional inputs. Note that not only the components they contain, but also their visual attributes (e.g. required data label is black and optional data label is light gray) are subjected to change.   
 
-[Rules for defining `MRIinputs`](https://github.com/qMRLab/qMRLab/wiki/Guideline:-Adding-a-new-Model#-property-1-mriinputs) is a good example:
+#### Dynamic behavior: Generic 
 
-- Number and label of data browsers are determined by the `MRIinputs` attribute. 
-- Input is regarded as optional if you define it in parentheses in the method's header comments. Visual attributes of these labels are then set (black if required, light gray if optional) accordingly.
+Many of the dynamic behaviors are set seamlessly as long as you follow the [guidelines for adding a new model](https://github.com/qMRLab/qMRLab/wiki/Guideline:-Adding-a-new-Model).
 
-Many of the dynamic behaviors are set seamlessly as long as you follow the [guidelines for adding a new model](https://github.com/qMRLab/qMRLab/wiki/Guideline:-Adding-a-new-Model). However, you would like to add some `customized dynamic behavior` for a method.
 
-#### Customizing the behavior of dynamic panels 
+##### In the `mainGUI`, there are two dynamic panels:
 
-##### Simulation components 
+![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `Fit qMR Data panel` --> `Data panel` 
+
+Following the [rules for defining `MRIinputs`](https://github.com/qMRLab/qMRLab/wiki/Guideline:-Adding-a-new-Model#-property-1-mriinputs) is enough to set dynamics behavior for this panel:
+
+- Number of data browsers and their label are determined by the `MRIinputs` attribute. 
+- Input is regarded as optional if you define it in parentheses in the models's header comments in class definition. Visual attributes of these labels are then set (black if required, light gray if optional) accordingly.
+
+```diff
++ JSON-like formatted explanation:
+
++ "MRIinputs": {
++      "GUIpurpose": "To create data input boxes with browse pushbutton at the Data panel of main GUI",
++      "format": "{'Input1','Input2',...}",
++      "format_casting": "cell array",
++      "note": "First entry (Input1) is assumed to be the main qData for voxelwise models."
++       }
+
+```
+
+![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `qMR Simulator panel`
 
 To understand if a simulation is associated with a given model, qMRLab looks at the prefix of the methods described for that model. The following condition must be fulfilled for a simulation button to appear in the `qMR Simulator panel`: 
 - `Model.Sim_xxx` prefix exists in the list of methods 
@@ -72,6 +87,88 @@ Here, `xxx` stands for one of the following simulation types currently available
 - Optimize protocol 
 
 A given model can describe methods for some, all or none of these simulations. Note that there is an `*.m` and `*.fig` file associated with each of these simulation types. If you'd like to add a new type of simulation, you need to add `*.m` and `*.fig` under the `src/Addons/new_sim_folder/`.  
+ 
+##### In the `optionsGUI`, all panels are dynamic:
+
+All the panels in the `optionsGUI` are dynamic but the `Save`, `Load`, `Default` and `Help` buttons located at the bottom of the `Options panel`. Therefore, `visible` attribute of the `Options panel` in the `optionsGUI` must be always set to `true`. 
+
+![#1589F0](https://placehold.it/15/1589F0/000000?text=+) Handle property of the `optionsGUI` is accessible at `handles.uipanel29`. Children of `optionsGUI`, which are `Protocol`, `Options` and `Fitting` panel are accessible in handle by the following ID's: 
+
+- `handles.OptionsPanel`      (right half lower, by default)  
+- `handles.ProtEditPanel`     (left half, by default) 
+- `handles.FitOptEditPanel`   (right half upper, by default) 
+
+![#1589F0](https://placehold.it/15/1589F0/000000?text=+) Please see further details in the comments added to the `/src/Common/GUI/Custom_Options_GUI`. Below is the list of functions that are of importance for determining the dynamic behavior of GUI components: 
+
+- `/src/Common/GUI/Custom_Options_GUI.m`
+- `/src/Common/tools/GenerateButtonsWithPanels.m`
+- `/src/Common/tools/genvarname_v2.m`
+
+![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `Protocol panel`
+
+Following the [rules for defining `Prot`](https://github.com/qMRLab/qMRLab/wiki/Guideline:-Adding-a-new-Model#-property-4-prot) is enough to set dynamics behavior for this panel. `Prot` is defined as a struct of structs, where each `sub-struct` appears as a `sub-panel` under the `Protocol Panel`.
+
+Semantic grouping of the protocols are therefore important to provide users with an intuitive panel. For example, `TE`, `TR`, `TI` can be grouped under `Timing Parameters` sub-panel. 
+
+If there is no `Prot` available for a given model, this panel will be empty (and set invisible). 
+
+```diff
++ JSON-like formatted explanation: 
+
++ "Prot":{
++      "GUIpurpose": "To populate ProtocolsPanel (of the OptionsGUI) with UIObjects to collect protocol metainfo",
++      "format": "struct('<board_name1>',struct('Format',{{<Format_array>}}, 'Mat', <Mat_array>)), '<board_name2>', struct(...),...)",
++      "format_casting": "struct of structs",
++      "<Format_array>": "{{<Format_name1> ... <Format_nameN>}}",
++      "<Mat_array>": "[Mat_val1 ... Mat_valN]",
++      "Note": "<Format_array> and <Mat_array> should have itentical lengths (N)."
++      }
+
+```
+
+![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `Fitting panel`
+
+This panel is populated with respect to the definition of the [`equation method`](https://github.com/qMRLab/qMRLab/wiki/Guideline:-Adding-a-new-Model#-method-3-equation). This is commonly linked to the [`st`, `lb`, `ub` and `fx`](https://github.com/qMRLab/qMRLab/wiki/Guideline:-Adding-a-new-Model#-property-5-st-lb-ub-and-fx) properties.  
+
+If equation is available, this panel will show `st`, `lb`, `ub` and `fx`. 
+
+![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `Options panel`
+
+If available, this panel contains model specific selections. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#### Customizing the behavior of dynamic panels 
+
+##### Simulation components 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 * Model.buttons properties (cell array) are read in Custom_optionGUI:
   * `Custom_optionGUI` Calls `GenerateButtonsWithPanels` --> create buttons. See `help GenerateButtonsWithPanels`
@@ -98,13 +195,7 @@ Below is the JSON-like formatted list of model properties that are going to affe
 
 ```
   "GUI related Props": {
-    
---->  "MRIinputs": {
-      "GUIpurpose": "To create data input boxes with browse pushbutton at the Data panel of main GUI",
-      "format": "{'Input1','Input2',...}",
-      "format_casting": "cell array",
-      "note": "First entry (Input1) is assumed to be the main qData for voxelwise models."
-       },
+
 
 --->  "buttons":{
       "GUIpurpose": "To generate OptionsPanel (of the OptionsGUI) buttons for the class",
@@ -128,14 +219,7 @@ Below is the JSON-like formatted list of model properties that are going to affe
       "note": "<button_name> in this property must be identical with that of buttons property."
        },
 
---->  "Prot":{
-      "GUIpurpose": "To populate ProtocolsPanel (of the OptionsGUI) with UIObjects to collect protocol metainfo",
-      "format": "struct('<board_name1>',struct('Format',{{<Format_array>}}, 'Mat', <Mat_array>)), '<board_name2>', struct(...),...)",
-      "format_casting": "struct of structs",
-      "<Format_array>": "{{<Format_name1> ... <Format_nameN>}}",
-      "<Mat_array>": "[Mat_val1 ... Mat_valN]",
-      "Note": "<Format_array> and <Mat_array> should have itentical lengths (N)."
-      }
+--->  
  
  }
 ```
