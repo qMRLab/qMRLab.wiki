@@ -1,15 +1,16 @@
-![](https://www.shareicon.net/data/128x128/2015/09/28/647989_add_512x512.png)
-# Do not forget to register your model! 
+### We are happy to have you here! 
 
-### Please Fill out the Model Registration Form
+Before starting, please ensure that you have opened an issue with `New Model` label, provided brief description of the method you'd like to add and discussed details with the qMRLab team.
 
-> Before getting started with coding, we would like to ask you filling out [the model registration form](https://docs.google.com/document/d/1EvLQRayH8NIK-nOSU1rl0Z0aKaRZS6TjRQM1st7HqEk/edit?usp=sharing) to have a brief description of the method and the information about sample data recorded. This form will be included in the documentation.
+Thank you, you are amazing! 
+
+![](http://rs247.pbsrc.com/albums/gg130/D-skyzdAngel/confetti-1.gif~c200)
 
 ***
 
-# Start Adding a new Model to qMRLab
+## Start Adding a new Model to qMRLab
 
-**Important:** First, please see [Rules: Naming conventions](https://github.com/neuropoly/qMRLab/wiki/Rules:-Naming-Conventions) for naming classes, functions, methods and variables. 
+**Important:** Please see [Rules: Naming conventions](https://github.com/neuropoly/qMRLab/wiki/Rules:-Naming-Conventions) for naming classes, functions, methods and variables. 
 
 > After ironing out kinks about naming and placement of the new model class definition (please update registration form if any changes have been made), you are set to start scripting. Please make sure that you are going to work on a new branch to add your new model, also see our [GitHub rules](https://github.com/neuropoly/qMRLab/wiki/Rules:-GitHub-Practices).
 
