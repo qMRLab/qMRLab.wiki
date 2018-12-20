@@ -8,6 +8,24 @@ Thank you, you are amazing!
 
 ***
 
+# Installing qMRLab as a developer
+
+To install, use git (because you are a developer):
+1. Open a terminal
+2. change directory to folder you want to install qMRLab
+`cd ~/code/`
+2. clone qMRLab
+`git clone https://github.com/qMRLab/qMRLab.git`
+
+![](https://chocolatey.org/content/packageimages/SourceTree.2.4.8.0.png)
+
+You can use one of these Git Clients to make your life easier: 
+ 
+SourceTree: https://www.sourcetreeapp.com/
+GitKraken: https://www.gitkraken.com/
+
+***
+
 ## Start Adding a new Model to qMRLab
 
 **Important:** Please see [Rules: Naming conventions](https://github.com/neuropoly/qMRLab/wiki/Rules:-Naming-Conventions) for naming classes, functions, methods and variables. 
