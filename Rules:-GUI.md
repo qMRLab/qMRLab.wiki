@@ -284,15 +284,19 @@ This function can be used to link behavior of a target GUI element to a checkbox
 
 > Examples: 
 
-`obj = linkGUIState(obj, 'Sharp Filtering', 'Sharp Mode', 'show_hide_button', 'active_1');`
+```
+obj = linkGUIState(obj, 'Sharp Filtering', 'Sharp Mode', 'show_hide_button', 'active_1');
+```
+_`Sharp Filtering` checkbox will determine if `Sharp Mode` dropdown menu is going to be shown or hidden._
 
-_ `Sharp Filtering` checkbox will determine if `Sharp Mode` dropdown menu is going to be shown or hidden._
-
- `obj = linkGUIState(obj, 'Split-Bregman', 'L1 Regularized', 'enable_disable_button', 'active_0', true);`
-
+```
+obj = linkGUIState(obj, 'Split-Bregman', 'L1 Regularized', 'enable_disable_button', 'active_0', true);`
+```
 _`split-Bregman` checkbox will determine if `L1 Regularized` checkbox is going to be enabled or disabled. If it is disabled, `L1 Regularized` checkbox will be checked before being disabled._
 
-`obj = linkGUIState(obj, 'L1 Regularized', 'L1 Panel', 'show_hide_panel', 'active_1');`
+```
+obj = linkGUIState(obj, 'L1 Regularized', 'L1 Panel', 'show_hide_panel', 'active_1');
+```
 
 _`L1 Regularized` checkbox is going to determine if `L1 Panel` is going to be shown or hidden._ 
 
