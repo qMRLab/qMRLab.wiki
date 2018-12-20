@@ -134,9 +134,80 @@ If equation is available, this panel will show `st`, `lb`, `ub` and `fx`.
 
 ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `Options panel`
 
-If available, this panel contains model specific selections. 
+If available, this panel contains model specific selections. Behavior of this panel is mainly governed by setting [buttons](https://github.com/qMRLab/qMRLab/wiki/Guideline:-Adding-a-new-Model#-property-6-buttons) property.
+
+![#1589F0](https://placehold.it/15/1589F0/000000?text=+) The `buttons` is defined as a cell array. It has a set of rules to determine the type of GUI element based on the key-value pairs in `buttons = {'key','value', 'key', 'value'...}`. Currently, there are five GUI elements made available for the options panel: 
+
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) Checkbox  
+
+**key**: Free-form. White space is accepted.<br> 
+**value**: Logical (true/false | checked/unchecked by default). 
+
+> Example: 
+
+`buttons = {'Smoothing', true}` 
+
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) Dropdown  
+
+**key**: Free-form. White space is accepted.<br> 
+**value**: Cell-array to define dropdown elements. 
+
+> Example: 
+
+`buttons = {'Fruit selection',{'apple', 'orange', 'kiwi'}}` 
+
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) TextBox   
+
+**key**: Free-form. White space is accepted.<br> 
+**value**: Numeric.  
+
+> Example 
+
+`buttons = {'Some constant', 5.234234 }`
+
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) Table 
+
+**key**: Free-form. White space is accepted.<br>
+**value**: Numeric array. 
+
+> Example 
+
+`buttons = {'Spacing (x,y,z)', [1.4 1.4 2.8] }`
+
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) Push Button
+
+This one is the trickiest, as there is a call back to be assigned to this GUI element. Add explanation here later. 
+
+*key*: 'pushbutton'. Fixed. 
+
+![#c5f015](https://placehold.it/15/c5f015/000000?text=+) Grouping GUI elements in a Panel
+
+You may want to create sub-panels within the `Options panel` for grouping GUI elements described above. To achieve that, following format must be respected: 
+
+`{'PANEL','Panel Name', N,'label1','value1','label2','value2',...,'labelN','valueN'}`
+
+where, `'PANEL'` is a fixed designation to start a sub-panel description, 'Panel Name' is the name of the sub-panel and `N` is the number of GUI elements that are going to be scoped by the sub-panel. 
 
 
+```diff
++ JSON-like formatted explanation:
+
++  "buttons":{
++      "GUIpurpose": "To generate OptionsPanel (of the OptionsGUI) buttons for the class",
++      "format": "{'<key>','<value>',...}",
++      "format_casting": "cell array",
++      "custom_entry": {
++        "logical": "true/false will give a checkbox",
++        "cell array": "e.g. {'a','b','c'} will give a dropdown with a, b and c.",
++        "numeric": "This will generate an entry box that accepts one value only",
++        "numeric array": "e.g. [1 2 3] will generate a 1X3 table entry ",
++        "pushbutton": "When <key> is 'pushbutton', a push button will be generated"
++      },
++      "panel": "Panels are to group buttons together. Scoping buttons in a panel is achieved by 'PANEL' key.",
++      "panel_format": "{'PANEL','panel_name','number_of_buttons_in_panel',<key>,<value>,...}"
++       },
+
+```
 
 
 
