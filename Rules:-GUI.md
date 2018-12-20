@@ -1,5 +1,6 @@
 ![](http://www.pvhc.net/img104/uydmsetxnrfeyiqztzzy.png)
 
+***
 <details><summary> <b>GUI Basics</b> </font> </summary>
 <p>
 
@@ -37,6 +38,8 @@ qMRLab GUI has two windows: **The main window** and **the options window**. For 
 ***
 </p>
 </details>
+
+***
 
 <details><summary> <b> Governance of dynamic behavior </b> </font> </summary>
 <p>
@@ -395,6 +398,8 @@ JSON-like formatted explanation:
 </p>
 </details>
 
+***
+
 <details><summary> <b>Advanced explanation</b> </font> </summary>
 <p>
 
@@ -423,12 +428,12 @@ To be explained.
   * and for now, the callback function then updates the Parameter table (i.e. the inputs to be used for each of the simulation GUIs) if it's been changed
   * this currently works for a single push button but likely has to be modified if you would like additional ones
 
-***
+
 
 </p>
 </details>
 
-
+***
 
 
 
