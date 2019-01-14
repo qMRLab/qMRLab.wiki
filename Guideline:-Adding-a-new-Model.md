@@ -149,7 +149,7 @@ Before start reading this part, you can see the summary of [properties that are 
  
 Input is regarded optional if you add it to the header in parentheses, e.g.:
 ```
-% qsm_sb :  Fast reconstruction quantitative susceptibility maps with total
+% qsm_sb:  Fast reconstruction quantitative susceptibility maps with total
 % variation penalty and automatic regularization parameter selection.
 %
 % Inputs:
@@ -169,17 +169,17 @@ MagnGRE in this case is an optional input. GUI wont complain about missing data 
 **Note:** The first xField (xField_1) should contain the name of the primary output from a qMR fitting, e.g. for T1 mapping: 
 
 > #### Example:
-`xnames = {'T1', 'M0'} ; ` 
+`xnames = {'T1', 'M0'};` 
 
 #### >> Property 3: `voxelwise`
 
 > This property determines whether the present model undertakes a woxel-wise fitting or not.
 
-If it takes (e.g., `inversion_recovery`, `mese_T2`, `qmt_bssfp` etc.) :
+If it takes (e.g., `inversion_recovery`, `mese_T2`, `qmt_bssfp` etc.):
 
 `voxelwise = 1;`
 
-if not (e.g. mt_sat or noise_level) :
+if not (e.g. mt_sat or noise_level):
 
 `voxelwise = 0;`
 
