@@ -169,7 +169,7 @@ MagnGRE in this case is an optional input. GUI wont complain about missing data 
 **Note:** The first xField (xField_1) should contain the name of the primary output from a qMR fitting, e.g. for T1 mapping: 
 
 > #### Example:
-`xnames = {‘T1’, ‘M0’} ; ` 
+`xnames = {'T1', 'M0'} ; ` 
 
 #### >> Property 3: `voxelwise`
 
