@@ -390,7 +390,7 @@ Please create a folder as `qMRLab/Models_functions/new_model_folder` and place y
 
 ![](https://cdn1.iconfinder.com/data/icons/feather-2/24/check-square-128.png)
 
-> If all property/method definitions are made correctly and OSF link is defined, `qMRGenBatch(new_model_name)` should download sample data and create a `new_model_name_batch.m` under `new_model_name_demo` folder. 
+> If all property/method definitions are made correctly and OSF link is defined, `qMRgenBatch(new_model_name)` should download sample data and create a `new_model_name_batch.m` under `new_model_name_demo` folder. 
 
 Please test if `new_model_name_batch.m ` works without any problems. 
 
