@@ -421,6 +421,7 @@ Save new_model_name.qmrlab.mat object via obj.saveObj method under /qMRLab/Test/
 
 <details><summary> <b>10) Final step: Let us know! </b> </font> </summary>
 <p>
+
 ![](https://cdn4.iconfinder.com/data/icons/user-management-soft/512/speaker_volume_communication_megaphone_announce_announcement_loudspeaker-128.png)
 
 Please create an issue and let qMRLab dev team know that a new model is ready to use. Our team will revise your new addition and merge your branch. 
