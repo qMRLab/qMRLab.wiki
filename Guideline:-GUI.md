@@ -28,9 +28,21 @@ qMRLab GUI has two windows: **The main window** and **the options window**. For 
 
 - **`Protocol panel`**
      - If available, contains sub-panels pertaining to the selected method. <br><br>
+     - You can add `tip` for every constituent table of the `Protocol Panel`.
+     ```
+     %If there is a single table (notice the extra {} for the 'tip' ----> 
+
+     tabletip = struct('table_name',{{'mytable'}}, ...
+     'tip', {{sprintf(['table1 explanation'])}});
+
+     % If there are multiple tables ------> 
+
+     tabletip = struct('table_name',{{'mytable1','mytable2',..., `mytableN`}}, ...
+     'tip', {sprintf(['table1 explanation']),sprintf(['table2 explanation']),...,sprintf(['tableN explanation'])});
 
 - **`Options panel`**
      - If available, contains sub-panels pertaining to the selected method. <br><br>
+     
 
 - **`Fitting panel`**
      - If available, contains sub-panels pertaining to the selected method. <br><br>
