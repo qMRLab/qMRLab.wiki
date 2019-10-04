@@ -414,6 +414,15 @@ Please start qMRLab GUI and test if the new model works without any problems.
 <details><summary> <b>9) Save static object</b> </font> </summary>
 <p>
 Save new_model_name.qmrlab.mat object via obj.saveObj method under /qMRLab/Test/MoxUnitCompatible/static_savedModelsforRetrocompatibility. Ensure that all quckMoxTests are passing. 
+
+Also add new Model help to static help:  
+```matlab
+newModel = 'amico'; % change
+hh = load('iqmr_gethelp.mat');
+hh.(newModel) = help(newModel);
+save(fullfile(fileparts(which('qMRLab')),'docs','iqmr_gethelp.mat'),'-struct','hh');
+```
+
 </p>
 </details>
 
