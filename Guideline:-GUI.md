@@ -28,17 +28,6 @@ qMRLab GUI has two windows: **The main window** and **the options window**. For 
 
 - **`Protocol panel`**
      - If available, contains sub-panels pertaining to the selected method. <br><br>
-     - You can add `tip` for every constituent table of the `Protocol Panel`.
-     ```
-     %If there is a single table (notice the extra {} for the 'tip' ----> 
-
-     tabletip = struct('table_name',{{'mytable'}}, ...
-     'tip', {{sprintf(['table1 explanation'])}});
-
-     % If there are multiple tables ------> 
-
-     tabletip = struct('table_name',{{'mytable1','mytable2',..., `mytableN`}}, ...
-     'tip', {sprintf(['table1 explanation']),sprintf(['table2 explanation']),...,sprintf(['tableN explanation'])});
 
 - **`Options panel`**
      - If available, contains sub-panels pertaining to the selected method. <br><br>
@@ -142,6 +131,67 @@ Following the [rules for defining `Prot`](https://github.com/qMRLab/qMRLab/wiki/
 Semantic grouping of the protocols are therefore important to provide users with an intuitive panel. For example, `TE`, `TR`, `TI` can be grouped under `Timing Parameters` sub-panel. 
 
 If there is no `Prot` available for a given model, this panel will be empty (and set invisible). 
+
+#### [Currently (v 2.4.0), ONLY `uitable` is made available for the protocol panel:]()
+<details><summary> <b> Expand details  </b> </font> </summary>
+<p>
+
+<b>Parameter names are displayed as column or row titles.</b> 
+
+<b>If passed as row titles</b>, row modification
+buttons (`Add`, `Remove`, `Move up`, `Move down`, `Load`) <b>WON'T</b> appear. This is how you
+can assign parameter names (`Prot.Format`) as row titles: 
+
+```
+... 'RepetitionTimes',struct('Format',{{'Inv (s)';'Exc (s)'}},'Mat',[6;6.7e-3]), ...
+```
+
+<b>If passed as column titles</b>, row modification
+buttons (`Add`, `Remove`, `Move up`, `Move down`, `Load`) <b>WILL</b> appear <b>BY DEFAULT</b>. This is how you
+can assign parameter names (`Prot.Format`) as column titles: 
+
+```
+...'Timing',struct('Format',{{'InversionTimes (s)'}},'Mat',[800e-3;2700e-3]),...
+```
+
+If you would like to pass parameter names as column titles, but don't want row modification
+buttons to show up, you need to create a model attribute named `ProtStyle`. Example:
+
+```
+properties
+...
+...
+
+ProtStyle = struct('prot_namespace',{{'Hardware', 'RepetitionTimes','Timing','Sequence','KSpace'}}, ...
+        'style',repmat({'TableNoButton'},[1,5]));
+...
+...
+
+end
+```
+<b>Currently available styles</b>
+
+* <b>TableNoButton:</b> Assign this `style` value to a `prot_namespace` field within the `ProtStyle`
+attribute, if you don't want row modification buttons (`Add`, `Remove`, `Move up`, `Move down`, `Load`)
+to be displayed. 
+
+<b>You can add a `tip` for per `uitable` belonging the `Protocol Panel`<b>.
+
+Table tips pop up when user hovers a cell in the table. 
+     
+```
+     %If there is a single table (notice the extra {} for the 'tip' ----> 
+
+     tabletip = struct('table_name',{{'mytable'}}, ...
+     'tip', {{sprintf(['table1 explanation'])}});
+
+     % If there are multiple tables ------> 
+
+     tabletip = struct('table_name',{{'mytable1','mytable2',..., `mytableN`}}, ...
+     'tip', {sprintf(['table1 explanation']),sprintf(['table2 explanation']),...,sprintf(['tableN explanation'])});
+```
+</p>
+</details>
 
 ```diff
 + JSON-like formatted explanation: 
