@@ -413,9 +413,19 @@ Please start qMRLab GUI and test if the new model works without any problems.
 
 <details><summary> <b>9) Save static object</b> </font> </summary>
 <p>
-Save new_model_name.qmrlab.mat object via obj.saveObj method under /qMRLab/Test/MoxUnitCompatible/static_savedModelsforRetrocompatibility. Ensure that all quckMoxTests are passing. 
+Save <code>new_model_name.qmrlab.mat</code> object via <code>obj.saveObj</code> method under the <code>/qMRLab/Test/MoxUnitCompatible/static_savedModelsforRetrocompatibility</code> directory. 
 
-Also add new Model help to static help:  
+Ensure that all `quickMoxTests` are passing. 
+
+</p>
+</details>
+
+***
+
+<details><summary> <b>10) Add static help</b> </font> </summary>
+<p>
+
+Add new Model help to static help:  
 ```matlab
 newModel = 'amico'; % change
 hh = load('iqmr_gethelp.mat');
@@ -428,11 +438,23 @@ save(fullfile(fileparts(which('qMRLab')),'docs','iqmr_gethelp.mat'),'-struct','h
 
 ***
 
-<details><summary> <b>10) Final step: Let us know! </b> </font> </summary>
+<details><summary> <b>11) Update the list for compiling</b> </font> </summary>
+<p>
+
+Update <code>qMRLab_static_Models.m</code>. 
+
+</p>
+</details>
+
+***
+<details><summary> <b>12) Final step: Let us know! </b> </font> </summary>
 <p>
 
 ![](https://cdn4.iconfinder.com/data/icons/user-management-soft/512/speaker_volume_communication_megaphone_announce_announcement_loudspeaker-128.png)
 
 Please create an issue and let qMRLab dev team know that a new model is ready to use. Our team will revise your new addition and merge your branch. 
+
+<code>Note:</code> If the PR is to be merged from a fork, Travis will complain due to missing code coverage credentials.
 </p>
+ 
 </details>
