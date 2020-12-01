@@ -441,7 +441,7 @@ save(fullfile(fileparts(which('qMRLab')),'docs','iqmr_gethelp.mat'),'-struct','h
 <details><summary> <b>11) Update the list for compiling</b> </font> </summary>
 <p>
 
-Update <code>qMRLab_static_Models.m</code>. 
+edit <code>qMRLab_static_Models.m</code> and update the list with your model name. 
 
 </p>
 </details>
