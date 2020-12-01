@@ -415,7 +415,7 @@ Please start qMRLab GUI and test if the new model works without any problems.
 <p>
 Save <code>new_model_name.qmrlab.mat</code> object via <code>obj.saveObj</code> method under the <code>/qMRLab/Test/MoxUnitCompatible/static_savedModelsforRetrocompatibility</code> directory. 
 
-Ensure that all `quickMoxTests` are passing. 
+run `moxunit_runtests` command in folder `<code>/qMRLab/Test/MoxUnitCompatible/quickMoxTests` and ensure that all tests are passing. 
 
 </p>
 </details>
