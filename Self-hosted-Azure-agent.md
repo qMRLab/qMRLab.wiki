@@ -84,7 +84,22 @@ osf upload /tmp/try.zip try.zip
 This will prompt you to enter your password. If you have write access to the target OSF repository, upon completion, you should see `try.zip` at the root of the OSF project. You can delete this file then. 
 
 
-### Setup Azure agent
+### 3. Setup Azure agent
 
-curl -o /home/agah/myagent/vsts-agent-linux-x64-2.181.1.tar.gz https://vstsagentpackage.azureedge.net/agent/2.181.1/vsts-agent-linux-x64-2.181.1.tar.gz
+#### 3.1. Install `curl` 
+
+```
+sudo apt install curl
+```
+
+#### 3.2. Create agent directory and navigate there
+
+```
+mkdir $HOME/myagent && cd $HOME/myagent
+```
+
+#### Download the latest azure agent 
+
+```
+curl -o $HOME/myagent/vsts-agent-linux-x64-2.181.1.tar.gz https://vstsagentpackage.azureedge.net/agent/2.181.1/vsts-agent-linux-x64-2.181.1.tar.gz
 ```
