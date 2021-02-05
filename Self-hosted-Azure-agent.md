@@ -92,14 +92,67 @@ This will prompt you to enter your password. If you have write access to the tar
 sudo apt install curl
 ```
 
-#### 3.2. Create agent directory and navigate there
+#### 3.2 Download the latest azure agent (to `$HOME`)
 
-```
-mkdir $HOME/myagent && cd $HOME/myagent
-```
-
-#### Download the latest azure agent 
+You can get the latest download link by https://dev.azure.com/neuropoly/_settings/agentpools (requires auth) then select a pool and click `New Agent`. You need to choose `Linux` and `Click URL to clipboard` button. Once you have the link: 
 
 ```
 curl -o $HOME/myagent/vsts-agent-linux-x64-2.181.1.tar.gz https://vstsagentpackage.azureedge.net/agent/2.181.1/vsts-agent-linux-x64-2.181.1.tar.gz
 ```
+
+#### 3.3. Create agent directory and extract agent files there
+
+Create directory and navigate into it:
+```
+mkdir $HOME/myagent && cd $HOME/myagent
+```
+
+Then extract the tarball while you are at `myagent` directory:
+```
+tar zxvf $HOME/vsts-agent-linux-x64-2.181.1.tar.gz
+```
+#### 3.4. Configure the agent 
+
+Run configuration and follow the steps below: 
+```
+./config.sh
+```
+* Confirm license agreement
+* For server URL enter `https://dev.azure.com/neuropoly`
+* For authentication, press Enter to paste your personal access token
+     - To create a valid PAT, you need admin rights to the `neuropoly` Azure organization.
+     - Follow [these steps](https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/v2-linux?view=azure-devops#authenticate-with-a-personal-access-token-pat) to get a PAT. Select the `full` scope and set an expiration date for the token.
+* Paste your PAT
+* Press enter to install the agent do the `Default` pool
+* Press enter to set agent name to the suggested one, type in otherwise
+* Press enter for the remaining questions. 
+
+#### 3.5. Install
+
+Again, while you are at the `myagent` directory: 
+```
+sudo ./svc.sh install
+```
+
+#### 3.6. Start the agent
+
+Again, while you are at the `myagent` directory: 
+```
+sudo ./svc.sh start
+```
+
+That's it! You should see your new agent available (and online) under the `Default` pool.
+
+#### 3.7. To check the agent status
+
+```
+sudo ./svc.sh status
+```
+
+#### 3.8. To stop the agent 
+
+```
+sudo ./svc.sh stop
+```
+
+Further details about Ubuntu self-hosted agents are available [here](https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/v2-linux?view=azure-devops).
