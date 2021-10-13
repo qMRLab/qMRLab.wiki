@@ -31,4 +31,4 @@ If it fails, create a patch to solve the issue. To do that, add a method `qMRpat
         end
     end
 ````
-
+This means that some changes such as `B1correctionfactor` has been added to this model version `2.0.6` onwards. When an older model (e.g. `2.0.0`) is tried to be loaded, `qMRPatch` will apply the patch so that the fields will match.  
