@@ -2,8 +2,13 @@
 
 Sample data are hosted [here](https://osf.io/tmdfu/). We highly encourage qMRLab contributors to have an account on Open Science Framework to follow this data repo. 
 
-Sample data main folder attains the same name with the model. 
+Sample data main folder attains the same name with the model (i.e. `model.MRIinputs`): 
 
+```octave
+    properties
+        MRIinputs = {'inputData1','inputData2'};
+    end
+```
 > Template:
 
 * **model_name** (main_folder) ------
